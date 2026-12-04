@@ -1,38 +1,47 @@
-# Portfolio BTS SIO SISR · Esli (session 2027)
+# Portfolio BTS SIO SISR · Esli LOGBO
 
-Un seul site, un seul fichier : tout est dans `index.html` (design, fonctionnement et données).
-Les « pages » (Accueil, E5, E6, Projets, Veille, Certifications, Contact) s'ouvrent dans la même page, via le menu.
+**Étudiante en BTS SIO option SISR (Solutions d'Infrastructure, Systèmes et Réseaux) à INGETIS, Paris · Session 2027**
 
-## Ouvrir le site
-Ouvre `index.html` dans un navigateur (connexion Internet requise pour Tailwind, les polices et les icônes).
-Garde le dossier `assets/` à côté de `index.html` : il contient les PDF et les images.
-Pour le publier : dépose `index.html` et `assets/` sur GitHub Pages, Netlify ou tout hébergeur statique.
+🔗 **Voir le portfolio en ligne : https://eslimariemanuellalogbo-lang.github.io/Portfolio-Esli/**
 
-## Où modifier
-Ouvre `index.html` avec un éditeur de texte.
-- **Tes données** : le bloc « TES DONNÉES » (objet `CONFIG` : nom, e-mail, LinkedIn, GitHub ; puis `DATA` : expériences, entreprises, parcours, compétences, E5, E6, projets, veille, certifications).
-- **Tes textes d'accueil** (profil, motivations, objectifs) : les zones jaunes « à compléter » dans la partie HTML.
-- **Couleurs** : variables `:root` en haut de la balise `<style>`.
+---
 
-Tout champ vide s'affiche en jaune « à compléter » : rien n'est inventé.
+## À propos
 
-## Documents à remplacer (même nom de fichier)
-- `assets/documents/cv.pdf`
-- `assets/documents/tableau-synthese.pdf` (le modèle vierge est fourni, avec `tableau-synthese-vierge.xlsx`)
-- `assets/documents/situations-e6/situation-1.pdf` et `situation-2.pdf`
-- `assets/documents/projets/projet-a1.pdf` à `projet-a4.pdf`
-- `assets/documents/veille/fiches-veille.pdf`
-- Certificats : `assets/documents/certifications/`
+Ce dépôt contient le code source de mon portfolio professionnel, réalisé dans le cadre de mon BTS SIO.
+Il présente mon parcours, mes expériences en entreprise et les réalisations que j'ai menées en formation et en stage.
 
-## Images (facultatives)
-Dépose-les dans `assets/images/` avec les noms attendus (voir `DATA`) : `photo-esli.jpg`, `ecole-ingetis.jpg`, `entreprises/*.jpg`, `projets/*`, `e6/*`, `certifications/*`.
-Sans image, un visuel de remplacement s'affiche.
+Je m'intéresse particulièrement aux **systèmes**, aux **réseaux** et à la **cybersécurité**, domaine dans lequel je souhaite poursuivre mes études après mon BTS.
 
-## Missions : statuts
-Chaque mission a un statut : `realise`, `observe`, `decouvert` ou `confirm` (à confirmer).
+## Contenu du portfolio
 
-## Formulaire de contact
-Renseigne `email` (la messagerie s'ouvre avec le message prérempli) ou `formEndpoint` (par exemple Formspree) pour un envoi direct.
+| Rubrique | Contenu |
+|---|---|
+| **Accueil** | Présentation, parcours académique, CV, expériences professionnelles (JTB SARL, mairie d'Athis-Mons) |
+| **Épreuve E5** | Tableau de synthèse et réalisations en formation et en milieu professionnel, avec leurs procédures |
+| **Épreuve E6** | Deux situations professionnelles : réseau (VLAN, routage inter-VLAN, relais DHCP sous Cisco Packet Tracer) et système (Windows Server, DNS et DHCP sous VMware) |
+| **Projets** | Projets personnels et de formation, dont le déploiement d'une solution GLPI |
+| **Veille technologique** | La cybersécurité des infrastructures informatiques : cybersécurité des systèmes d'exploitation et automatisation de l'administration système |
+| **Certifications** | Certifications obtenues et en préparation (RGPD, CCNA) |
+| **Contact** | Coordonnées et formulaire de contact |
 
-## Veille juridique
-Les rubriques « obligations » et « recommandations » sont le cadre de référence de chaque thème. Elles ne concluent pas à la conformité d'une actualité : vérifie les textes sur legifrance.gouv.fr, cnil.fr et cyber.gouv.fr, puis rédige ton analyse.
+## Compétences mises en avant
+
+- Administration de **Windows Server** et **Active Directory**
+- Services réseau : **DNS**, **DHCP**
+- Réseaux **Cisco** : VLAN, trunk, routage inter-VLAN
+- Virtualisation avec **VMware Workstation**
+- Support utilisateur et gestion de parc avec **GLPI**
+
+## Technologies utilisées pour le site
+
+- **HTML5** et **JavaScript**
+- **Tailwind CSS** pour la mise en page
+- **Lucide** pour les icônes
+- **GitHub Pages** pour l'hébergement
+
+Le site fonctionne sur une seule page : les rubriques s'affichent via le menu, sans rechargement.
+
+## Contact
+
+- LinkedIn et formulaire de contact : voir la rubrique **Contact** du [portfolio](https://eslimariemanuellalogbo-lang.github.io/Portfolio-Esli/#contact)
