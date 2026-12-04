@@ -88,6 +88,11 @@ body.leaving { opacity: 0; transform: translateY(-8px); transition: opacity .25s
 /* Zones visuelles avec image facultative */
 .visuel { position: relative; overflow: hidden; display: grid; place-items: center; background: linear-gradient(135deg, var(--ciel-l), var(--violet-l)); color: var(--petrole); font-family: 'Sora', sans-serif; font-weight: 800; }
 .visuel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.visuel-logo img { object-fit: contain; background: #fff; padding: 1.5rem; }
+.visuel-logo img { object-fit: contain; background: #fff; padding: .75rem; }
+.visuel-logo img { object-fit: contain; background: #fff; padding: 1rem; }
+.visuel.logo-outil { background: var(--logo-bg, linear-gradient(135deg, var(--ciel-l), var(--violet-l))); color: var(--logo-txt, var(--petrole)); }
+.visuel.logo-outil img { background: transparent; padding: .45rem; }
 
 /* Frise chronologique */
 .timeline { position: relative; padding-left: 2rem; }
@@ -153,7 +158,19 @@ dialog.modal[open] { animation: pageIn .3s ease both; }
 .view[hidden] { display: none; }
 .view:not([hidden]) { animation: pageIn .5s ease both; }
 #main:focus { outline: none; }
+/* === Animations communes : boutons, onglets, filtres, menu === */
+.tab, .filter, .nav-link { transition: transform .2s ease, box-shadow .2s ease, background .2s ease, color .2s ease; }
+.tab:hover, .filter:hover, .nav-link:hover { transform: translateY(-2px); }
+.tab:active, .filter:active, .nav-link:active { transform: scale(.96); }
 
+.btn::after { content: ""; position: absolute; top: 0; left: -120%; width: 60%; height: 100%; pointer-events: none;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,.45), transparent); transform: skewX(-20deg); transition: left .6s ease; }
+.btn-ghost::after { background: linear-gradient(120deg, transparent, rgba(143,208,236,.55), transparent); }
+.btn:hover::after { left: 140%; }
+
+.btn i, .btn svg { transition: transform .25s ease; }
+.btn:hover i, .btn:hover svg { transform: translateX(3px) scale(1.12); }
+.btn-ghost:hover { box-shadow: inset 0 0 0 1.5px var(--petrole), 0 10px 20px -12px rgba(14,90,107,.5); }
 </style>
 </head>
 <body>
@@ -167,13 +184,15 @@ dialog.modal[open] { animation: pageIn .3s ease both; }
 <section class="max-w-6xl mx-auto px-4 pt-10 pb-6">
  <div class="grid lg:grid-cols-5 gap-6 items-center">
   <div class="lg:col-span-3 card p-8 sm:p-12" data-reveal>
-   <p class="chip mb-4"><i data-lucide="sparkles" aria-hidden="true"></i>Portfolio · Session 2027</p>
+   
    <h1 class="text-5xl sm:text-7xl font-extrabold leading-none"><span data-fullname>Esli</span></h1>
+   
    <p class="mt-4 text-xl sm:text-2xl font-bold text-[color:var(--violet)]" style="font-family:Sora">Étudiante en deuxième année de BTS SIO, option SISR</p>
-   <p class="mt-4 text-lg leading-relaxed max-w-xl">Je me forme à installer, administrer et sécuriser les systèmes et les réseaux d'une organisation. Ce portfolio présente mon parcours, mes stages, mes réalisations et ma veille. <span class="todo">ta phrase de présentation personnelle</span></p>
-   <div class="mt-7 flex flex-wrap gap-3">
-    <a href="#parcours-section" class="btn btn-primary"><i data-lucide="compass" aria-hidden="true"></i>Découvrir mon parcours</a>
-    <a data-cv download href="assets/documents/MON_CV.pdf" class="btn btn-ghost"><i data-lucide="download" aria-hidden="true"></i>Télécharger mon CV</a>
+<p class="mt-4 text-lg leading-relaxed max-w-xl">Je me forme à installer, administrer et sécuriser les <strong>systèmes</strong> et les <strong>réseaux</strong> d'une organisation.</p>
+      <div class="mt-7 flex flex-wrap sm:flex-nowrap gap-2">
+    <a href="#parcours-section" class="btn btn-primary !px-4 text-sm whitespace-nowrap"><i data-lucide="compass" aria-hidden="true"></i>Voir mon parcours</a>
+    <a data-cv download href="assets/documents/MON_CV.pdf" class="btn btn-ghost !px-4 text-sm whitespace-nowrap"><i data-lucide="download" aria-hidden="true"></i>Télécharger mon CV</a>
+    <a href="#contact-section" class="btn btn-ghost !px-4 text-sm whitespace-nowrap"><i data-lucide="mail" aria-hidden="true"></i>Me contacter</a>
    </div>
   </div>
   <div class="lg:col-span-2 flex justify-center" data-reveal>
@@ -188,12 +207,28 @@ dialog.modal[open] { animation: pageIn .3s ease both; }
 </section>
 
 <section class="max-w-6xl mx-auto px-4 py-10" id="presentation">
- <div data-reveal><h2 class="text-3xl sm:text-4xl font-extrabold mb-2">Qui suis-je ?</h2><p class="text-lg max-w-3xl text-[color:var(--muted)]">Mon profil, mes motivations et mes objectifs.</p></div>
+ <div data-reveal><h2 class="text-3xl sm:text-4xl font-extrabold mb-2">Qui suis-je ?</h2><p class="text-lg max-w-3xl text-[color:var(--muted)]"></p></div>
  <div class="grid md:grid-cols-3 gap-5 mt-6">
-  <article class="card p-6" data-reveal><span class="ico mb-3"><i data-lucide="user-round" aria-hidden="true"></i></span><h3 class="text-lg font-bold mb-2">Mon profil</h3><p>Étudiante en BTS SIO option SISR à INGETIS, Paris. <span class="todo">je suis passionnée de l'informatique</span></p></article>
-  <article class="card p-6" data-reveal><span class="ico mb-3"><i data-lucide="flame" aria-hidden="true"></i></span><h3 class="text-lg font-bold mb-2">Mes motivations</h3><p><span class="todo">pourquoi les systèmes et réseaux t'intéressent</span></p></article>
-  <article class="card p-6" data-reveal><span class="ico mb-3"><i data-lucide="flag" aria-hidden="true"></i></span><h3 class="text-lg font-bold mb-2">Mes objectifs</h3><p><span class="todo">je souhaite poursuivre mes étude dans le domain de réseaux dt du systeme</span></p></article>
- </div>
+    <article class="card p-6" data-reveal><span class="ico mb-3"><i data-lucide="user-round" aria-hidden="true"></i></span><h3 class="text-lg font-bold mb-2">Mon profil</h3>
+   <p class="text-[0.95rem] leading-relaxed">Étudiante en BTS SIO option SISR à INGETIS, Paris. Je m'intéresse particulièrement aux <strong>systèmes</strong>, aux <strong>réseaux</strong> et au <strong>support informatique</strong>.
+   <br>
+   <strong>Curieuse, rigoureuse et persévérante</strong>, j'aime apprendre, découvrir de nouvelles technologies et relever des défis techniques.
+   <br>
+   Mes expériences en stage chez <strong>JTB SARL</strong>, puis à la <strong>mairie d'Athis-Mons</strong>, m'ont permis de développer mon <strong>sens de l'organisation</strong>, mon <strong>autonomie</strong> et mon <strong>esprit d'équipe</strong>, tout en découvrant différents environnements professionnels.</p></article>
+   <article class="card p-6" data-reveal><span class="ico mb-3"><i data-lucide="award" aria-hidden="true"></i></span><h3 class="text-lg font-bold mb-2">Mes compétences clés</h3>
+   <ul class="list-disc pl-5 text-[0.95rem] leading-relaxed space-y-1">
+    <li><strong>Support utilisateur</strong> : GLPI, NINIT, imprimantes réseau</li>
+    <li><strong>Gestion de parc</strong> : inventaire et déploiement du matériel informatique</li>
+    <li><strong>Maintenance</strong> des postes de travail et des imprimantes</li>
+    <li><strong>Bureautique</strong> : Pack Office 365</li>
+    <li><strong>Systèmes et réseaux</strong> : Windows Server, Active Directory, routage, commutation, VLAN, Cisco</li>
+   </ul></article>
+    <article class="card p-6" data-reveal><span class="ico mb-3"><i data-lucide="flag" aria-hidden="true"></i></span><h3 class="text-lg font-bold mb-2">Mes objectifs</h3>
+   <p class="text-[0.95rem] leading-relaxed">Mon objectif est de <strong>poursuivre mes études dans le domaine de la cybersécurité</strong> après l'obtention de mon BTS SIO, option SISR.
+   <br>
+   Je souhaite intégrer une formation de niveau <strong>Bac+3</strong>, puis continuer vers un <strong>Bac+5</strong> afin d'approfondir mes connaissances en sécurité des systèmes et des réseaux.
+   <br>
+   À long terme, je souhaite devenir une professionnelle capable de <strong>protéger les infrastructures informatiques</strong>, d'anticiper les cybermenaces et de mettre en place des solutions de sécurité adaptées aux besoins des organisations. Mon ambition est de développer une expertise solide et de contribuer à la protection des systèmes d'information.</p></article>
 </section>
 
 <section class="max-w-6xl mx-auto px-4 py-10" id="bts">
@@ -208,12 +243,13 @@ dialog.modal[open] { animation: pageIn .3s ease both; }
    <p class="mb-3">Concevoir, développer et maintenir des applications adaptées aux besoins métier d'une organisation.</p>
    <ul class="list-disc pl-5 text-[0.95rem] space-y-1"><li>Programmation et bases de données</li><li>Développement web et applications</li><li>Tests, déploiement et maintenance d'applications</li></ul></article>
  </div>
- <div class="card p-6 mt-6" data-reveal><h3 class="text-xl font-bold mb-2">Pourquoi j'ai choisi SISR</h3><p><span class="todo">ton choix, avec tes propres mots : ce qui t'attire dans l'infrastructure et les réseaux</span></p>
-  <p class="text-sm mt-3 text-[color:var(--muted)]">Différence en une phrase : SISR s'occupe de l'infrastructure qui fait tourner les services, SLAM s'occupe des applications qui y tournent.</p></div>
+ <div class="card p-6 mt-6" data-reveal><h3 class="text-xl font-bold mb-2">Pourquoi j'ai choisi SISR</h3>
+  <p class="leading-relaxed">J'ai choisi l'option <strong>SISR</strong> parce que je souhaite comprendre ce qui se passe derrière le fonctionnement d'un système informatique. Ce qui m'attire particulièrement, c'est la manière dont les <strong>infrastructures</strong> sont conçues, interconnectées et administrées pour permettre à une organisation de fonctionner efficacement. J'apprécie également la <strong>résolution de problèmes techniques</strong>, la configuration des équipements, la <strong>gestion des réseaux</strong> et les enjeux liés à la <strong>cybersécurité</strong>. C'est un domaine qui demande de la réflexion, de la rigueur et une capacité à s'adapter aux évolutions technologiques.</p>
+  <p class="mt-3 leading-relaxed">Le SISR consiste à concevoir, installer, administrer et sécuriser l'infrastructure informatique d'une organisation, tandis que le SLAM consiste à concevoir, développer et maintenir les applications qui répondent à ses besoins.</p></div>
 </section>
 
 <section class="max-w-6xl mx-auto px-4 py-10" id="parcours-section">
- <div data-reveal><h2 class="text-3xl sm:text-4xl font-extrabold mb-2">Mon parcours académique</h2><p class="text-lg max-w-3xl text-[color:var(--muted)]">Mes formations, mes diplômes et ce que j'y apprends.</p></div>
+ <div data-reveal><h2 class="text-3xl sm:text-4xl font-extrabold mb-2">Mon parcours académique</h2><p class="text-lg max-w-3xl text-[color:var(--muted)]">Formations et diplômes</p></div>
  <div id="parcours" class="grid md:grid-cols-3 gap-5 mt-6"></div>
 </section>
 
@@ -236,158 +272,43 @@ dialog.modal[open] { animation: pageIn .3s ease both; }
 
 <section class="max-w-6xl mx-auto px-4 py-10" id="entreprises-section">
  <div data-reveal><h2 class="text-3xl sm:text-4xl font-extrabold mb-2">Les structures qui m'ont accueillie</h2><p class="text-lg max-w-3xl text-[color:var(--muted)]">Une présentation de chaque lieu de stage ou d'expérience.</p></div>
- <div id="entreprises" class="grid md:grid-cols-3 gap-6 mt-6"></div>
+ <div id="entreprises" class="grid md:grid-cols-2 gap-6 mt-6"></div>
 </section>
 
 <section class="max-w-6xl mx-auto px-4 py-10" id="etablissement">
  <div class="card overflow-hidden grid md:grid-cols-5" data-reveal>
-  <div class="visuel md:col-span-2 min-h-[14rem] text-4xl"><span>INGETIS</span><img src="assets/images/ecole-ingetis.jpg" alt="Établissement INGETIS à Paris" loading="lazy" onerror="this.remove()"></div>
+  <div class="visuel visuel-logo md:col-span-2 min-h-[14rem] text-4xl"><span>INGETIS</span><img src="assets/images/ecole-ingetis.jpg" alt="Établissement INGETIS à Paris" loading="lazy" onerror="this.remove()"></div>
   <div class="md:col-span-3 p-8 sm:p-10">
    <h2 class="text-3xl font-extrabold mb-3">Mon établissement : INGETIS, Paris</h2>
    <dl class="space-y-2">
-    <div><dt class="inline font-bold">Présentation : </dt><dd class="inline"><span class="todo">présentation de l'école, avec tes mots</span></dd></div>
-    <div><dt class="inline font-bold">Formation suivie : </dt><dd class="inline">BTS SIO, option SISR (septembre 2025 – 2027)</dd></div>
-    <div><dt class="inline font-bold">Compétences enseignées : </dt><dd class="inline">les trois blocs du BTS SIO SISR, en plus des enseignements généraux.</dd></div>
+        <div><dt class="font-bold mb-1">Présentation :</dt><dd class="leading-relaxed text-[0.95rem]">
+      <strong>INGETIS</strong> est une école supérieure spécialisée dans l'<strong>ingénierie informatique</strong> et les métiers du numérique. Située au cœur du 5<sup>e</sup> arrondissement de Paris, elle propose différentes formations allant du BTS au Bac+5, dans des domaines tels que les systèmes et réseaux, le développement informatique, la cybersécurité et la Data.
+      <br>
+      L'établissement met l'accent sur l'<strong>apprentissage pratique</strong> et la <strong>professionnalisation</strong> des étudiants à travers des projets, des travaux pratiques et des périodes en entreprise. Il accompagne également les étudiants dans leur parcours de formation et leur insertion dans le monde professionnel.
+      <br>
+      INGETIS est notamment certifiée <strong>Qualiopi</strong> et propose des formations en alternance.
+      <br>
+      <a class="inline-flex items-center gap-1 mt-2 font-bold underline text-[color:var(--petrole)]" href="https://ingetis.com/" target="_blank" rel="noopener">Visiter le site d'INGETIS ↗</a>
+    </dd></div>
    </dl>
-   <ul class="mt-4 grid gap-2 text-[0.95rem]">
-    <li class="flex gap-2"><span class="chip">Bloc 1</span>Support et mise à disposition de services informatiques</li>
-    <li class="flex gap-2"><span class="chip">Bloc 2</span>Administration des systèmes et des réseaux</li>
-    <li class="flex gap-2"><span class="chip">Bloc 3</span>Cybersécurité des services informatiques</li></ul>
+  
   </div>
  </div>
 </section>
 
-<section class="max-w-6xl mx-auto px-4 py-10" id="competences-section">
+<section class="max-w-6xl mx-auto px-4 py-10" id="competences-section" hidden>
  <div data-reveal><h2 class="text-3xl sm:text-4xl font-extrabold mb-2">Aperçu de mes compétences</h2><p class="text-lg max-w-3xl text-[color:var(--muted)]">Les domaines que je pratique. Les niveaux sont à évaluer honnêtement : la barre jaune signale un niveau non renseigné.</p></div>
  <div id="competences" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-6"></div>
 </section>
 
-<section class="max-w-6xl mx-auto px-4 py-10" id="projets-section">
- <div class="flex flex-wrap items-end justify-between gap-4"><div data-reveal><h2 class="text-3xl sm:text-4xl font-extrabold mb-2">Mes projets en un coup d'œil</h2></div><a href="#projets" class="btn btn-primary"><i data-lucide="layout-grid" aria-hidden="true"></i>Voir tous les projets</a></div>
+<section class="max-w-6xl mx-auto px-4 py-10" id="projets-section" hidden>
+ <div class="flex flex-wrap items-end justify-between gap-4"><div data-reveal><h2 class="text-3xl sm:text-4xl font-extrabold mb-2">Mes projets en un coup d'œil </h2></div><a href="#projets" class="btn btn-primary"><i data-lucide="layout-grid" aria-hidden="true"></i>Voir tous les projets</a></div>
  <div id="apercu-projets" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-6"></div>
 </section>
-
-</div>
-<div class="view" id="view-e5" data-view="e5" hidden>
-
-<section class="max-w-6xl mx-auto px-4 pt-10 pb-4">
- <div class="card p-8 sm:p-10" data-reveal><span class="chip mb-3">Production et fourniture de services informatiques</span>
-  <h1 class="text-4xl sm:text-5xl font-extrabold mb-4">Épreuve E5</h1>
-  <p class="text-lg max-w-3xl">L'épreuve E5 évalue ma capacité à répondre aux besoins d'une organisation en assurant la production et la fourniture de services informatiques. Elle prend la forme d'une présentation orale de 30 minutes à partir de mon portfolio : le jury évalue les compétences du référentiel à travers les réalisations listées dans mon tableau de synthèse.</p></div>
-</section>
-
-<section class="max-w-6xl mx-auto px-4 py-8" id="competences-e5">
- <div data-reveal><h2 class="text-3xl sm:text-4xl font-extrabold mb-2">Les compétences évaluées</h2><p class="text-lg max-w-3xl text-[color:var(--muted)]">Six compétences du référentiel, reprises du tableau de synthèse.</p></div>
- <div id="e5-competences" class="grid md:grid-cols-2 gap-4 mt-6"></div>
-</section>
-
-<section class="max-w-6xl mx-auto px-4 py-8" id="activites">
- <div data-reveal><h2 class="text-3xl sm:text-4xl font-extrabold mb-2">Mes activités et mes acquis</h2></div>
- <div class="grid md:grid-cols-2 gap-5 mt-6">
-  <article class="card p-6" data-reveal><h3 class="font-bold text-lg mb-2">Activités réalisées</h3><p><span class="todo">activités menées en stage et en formation</span></p></article>
-  <article class="card p-6" data-reveal><h3 class="font-bold text-lg mb-2">Compétences acquises</h3><p><span class="todo">ce que tu sais faire maintenant</span></p></article>
-  <article class="card p-6" data-reveal><h3 class="font-bold text-lg mb-2">Situations rencontrées</h3><p><span class="todo">incidents, demandes, contraintes</span></p></article>
-  <article class="card p-6" data-reveal><h3 class="font-bold text-lg mb-2">Preuves associées</h3><p><span class="todo">captures, procédures, documents</span></p></article>
- </div>
-</section>
-
-<section class="max-w-6xl mx-auto px-4 py-8" id="tableau">
- <div class="card p-8 sm:p-10 bg-gradient-to-br from-white to-[color:var(--ciel-l)]" data-reveal>
-  <h2 class="text-3xl font-extrabold mb-2">Mon tableau de synthèse</h2>
-  <p class="text-lg max-w-3xl mb-5">Le tableau recense mes réalisations (en formation et en milieu professionnel) et les relie aux compétences évaluées. Le fichier actuel est le modèle vierge : remplace <code>assets/documents/tableau-synthese.pdf</code> par ton tableau officiel complété, sans rien changer d'autre.</p>
-  <div class="flex flex-wrap gap-3">
-   <a class="btn btn-primary" href="assets/documents/tableau-synthese.pdf" download><i data-lucide="download" aria-hidden="true"></i>Télécharger le tableau (PDF)</a>
-   <a class="btn btn-ghost" href="assets/documents/tableau-synthese-vierge.xlsx" download><i data-lucide="table" aria-hidden="true"></i>Version Excel vierge</a>
-  </div>
-  <div class="viewer mt-4" data-src="assets/documents/tableau-synthese.pdf" data-title="Aperçu du tableau de synthèse">
- <button class="btn btn-ghost viewer-toggle" aria-expanded="false" data-open="Visualiser le tableau dans la page" data-close="Masquer l'aperçu"><i data-lucide="eye" aria-hidden="true"></i><span>Visualiser le tableau dans la page</span></button>
- <div class="viewer-zone mt-3" hidden></div></div>
- </div>
-</section>
-
-<section class="max-w-6xl mx-auto px-4 py-8" id="realisations">
- <div data-reveal><h2 class="text-3xl sm:text-4xl font-extrabold mb-2">Mes réalisations</h2><p class="text-lg max-w-3xl text-[color:var(--muted)]">En milieu professionnel et en formation. Chaque fiche suit les huit rubriques attendues : titre, contexte, objectif, missions, compétences, outils, résultat, preuves.</p></div>
- <div id="e5-realisations" class="grid md:grid-cols-2 lg:grid-cols-3 gap-5 mt-6"></div>
-</section>
-
-</div>
-<div class="view" id="view-e6" data-view="e6" hidden>
-
-<section class="max-w-6xl mx-auto px-4 pt-10 pb-4">
- <div class="card p-8 sm:p-10" data-reveal><span class="chip chip-violet mb-3">Administration des systèmes et des réseaux · cybersécurité</span>
-  <h1 class="text-4xl sm:text-5xl font-extrabold mb-4">Épreuve E6</h1>
-  <p class="text-lg max-w-3xl">Je présente deux situations professionnelles vécues en formation ou en stage : une sur le réseau, une sur les systèmes. Chaque situation suit les mêmes rubriques, du contexte jusqu'à la documentation technique téléchargeable. <span class="todo">remplace les rubriques par tes vraies situations</span></p></div>
-</section>
-<section class="max-w-6xl mx-auto px-4 py-8">
- <div id="e6-tabs" role="tablist" aria-label="Situations professionnelles" class="flex flex-wrap gap-3 mb-6"></div>
- <div id="e6-panels"></div>
-</section>
-
-</div>
-<div class="view" id="view-projets" data-view="projets" hidden>
-
-<section class="max-w-6xl mx-auto px-4 pt-10 pb-4">
- <div class="card p-8 sm:p-10" data-reveal><h1 class="text-4xl sm:text-5xl font-extrabold mb-4">Mes projets informatiques</h1>
-  <p class="text-lg max-w-3xl">Les projets réalisés pendant ma formation, classés par domaine. Chaque projet se consulte individuellement, avec son contexte, son architecture, ses difficultés et sa documentation.</p></div>
-</section>
-<section class="max-w-6xl mx-auto px-4 py-8">
- <div id="filtres-projets" class="flex flex-wrap gap-2 mb-6" role="group" aria-label="Filtrer par catégorie"></div>
- <div id="projets-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
- <div id="projets-vide" hidden class="card p-8 text-center"><p class="font-bold text-lg">Aucun projet dans cette catégorie pour l'instant.</p><p><span class="todo">ajoute un projet dans js/data.js</span></p></div>
-</section>
-
-</div>
-<div class="view" id="view-veille" data-view="veille" hidden>
-
-<section class="max-w-6xl mx-auto px-4 pt-10 pb-4">
- <div class="card p-8 sm:p-10" data-reveal><h1 class="text-4xl sm:text-5xl font-extrabold mb-4">Veille technologique et juridique</h1>
-  <p class="text-lg max-w-3xl">Je suis l'actualité de mon domaine, puis j'étudie ce que disent le RGPD, la CNIL et l'ANSSI à son sujet.</p></div>
-</section>
-<section class="max-w-6xl mx-auto px-4 py-8">
- <div class="grid md:grid-cols-2 gap-5">
-  <article class="card p-6" data-reveal><span class="ico mb-3"><i data-lucide="search" aria-hidden="true"></i></span><h2 class="text-xl font-bold mb-2">Qu'est-ce que la veille technologique ?</h2>
-   <p>La veille technologique consiste à collecter, trier et analyser régulièrement des informations techniques pour rester à jour face aux évolutions de son domaine (nouvelles menaces, correctifs, outils, réglementations).</p></article>
-  <article class="card p-6" data-reveal><span class="ico mb-3"><i data-lucide="route" aria-hidden="true"></i></span><h2 class="text-xl font-bold mb-2">Ma méthodologie</h2>
-   <ul class="space-y-1.5 text-[0.95rem]"><li><strong>Sources :</strong> <span class="todo">CERT-FR, CNIL, ANSSI, sites spécialisés…</span></li><li><strong>Outils :</strong> <span class="todo">agrégateur RSS, alertes…</span></li><li><strong>Fréquence :</strong> <span class="todo">ex. un créneau par semaine</span></li><li><strong>Mots-clés :</strong> <span class="todo">à compléter</span></li></ul></article>
- </div>
- <div class="card p-6 mt-5" data-reveal><h2 class="text-xl font-bold mb-3">Trois autorités de référence</h2>
-  <div class="grid md:grid-cols-3 gap-4 text-[0.95rem]">
-   <div><span class="chip mb-2">RGPD</span><p>Règlement européen sur la protection des données personnelles : il crée des <strong>obligations légales</strong>.</p></div>
-   <div><span class="chip chip-violet mb-2">CNIL</span><p>Autorité française de protection des données : elle contrôle, sanctionne et publie des <strong>recommandations</strong>.</p></div>
-   <div><span class="chip mb-2">ANSSI</span><p>Agence nationale de la sécurité des systèmes d'information : elle publie des <strong>guides et référentiels</strong> de sécurité.</p></div>
-  </div></div>
-</section>
-<section class="max-w-6xl mx-auto px-4 py-8">
- <h2 class="text-3xl font-extrabold mb-4" data-reveal>Mes actualités et leur analyse</h2>
- <p class="mb-5 max-w-3xl text-[color:var(--muted)]">Chaque fiche affiche le cadre réglementaire du thème, déjà rempli. Tu ajoutes l'actualité (titre, source, date, faits) et ton analyse dans <code>js/data.js</code>.</p>
- <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
-  <div id="filtres-veille" class="flex flex-wrap gap-2" role="group" aria-label="Filtrer par thématique"></div>
-  <div class="flex gap-2" role="group" aria-label="Mode d'affichage"><button class="filter" data-vue="cartes" aria-pressed="true">Cartes</button><button class="filter" data-vue="chrono" aria-pressed="false">Chronologie</button></div>
- </div>
- <div id="veille-liste"></div>
- <div class="mt-8 flex flex-wrap gap-3"><a class="btn btn-ghost" href="assets/documents/veille/fiches-veille.pdf" target="_blank" rel="noopener"><i data-lucide="file-text" aria-hidden="true"></i>Mes fiches de veille (PDF)</a></div>
-</section>
-
-</div>
-<div class="view" id="view-certifications" data-view="certifications" hidden>
-
-<section class="max-w-6xl mx-auto px-4 pt-10 pb-4">
- <div class="card p-8 sm:p-10" data-reveal><h1 class="text-4xl sm:text-5xl font-extrabold mb-4">Mes certifications</h1>
-  <p class="text-lg max-w-3xl">Les certifications et attestations que j'ai obtenues, avec leur justificatif. Seules les certifications réellement obtenues apparaissent dans la première section.</p></div>
-</section>
-<section class="max-w-6xl mx-auto px-4 py-8"><h2 class="text-3xl font-extrabold mb-5" data-reveal>Certifications obtenues</h2>
- <div id="certifs-obtenues" class="grid md:grid-cols-2 lg:grid-cols-3 gap-5"></div></section>
-<section class="max-w-6xl mx-auto px-4 py-8"><h2 class="text-3xl font-extrabold mb-2" data-reveal>Certifications en préparation</h2>
- <p class="mb-5 text-[color:var(--muted)]">Parcours prévus par la trame du portfolio. Chaque statut est à confirmer : en préparation, obtenue, ou abandonnée.</p>
- <div id="certifs-prep" class="grid md:grid-cols-2 lg:grid-cols-3 gap-5"></div></section>
-
-</div>
-<div class="view" id="view-contact" data-view="contact" hidden>
-
-<section class="max-w-6xl mx-auto px-4 pt-10 pb-12">
+<section class="max-w-6xl mx-auto px-4 pt-10 pb-12" id="contact-section">
  <div class="grid md:grid-cols-2 gap-6">
-  <div class="card p-8 sm:p-10" data-reveal><h1 class="text-4xl font-extrabold mb-3">Me contacter</h1>
-   <p class="text-lg mb-6">Une question sur mon parcours, mes réalisations ou une opportunité de stage ou d'alternance ? Écris-moi.</p>
+  <div class="card p-8 sm:p-10" data-reveal><h2 class="text-4xl font-extrabold mb-3">Me contacter</h2>
+   <p class="text-lg mb-6">Une question sur mon parcours, mes réalisations ou une opportunité d'alternance ? Écris-moi.</p>
    <ul id="coordonnees" class="space-y-4 mb-7"></ul>
    <a data-cv download href="assets/documents/MON_CV.pdf" class="btn btn-primary"><i data-lucide="download" aria-hidden="true"></i>Télécharger mon CV</a></div>
   <div class="card p-8 sm:p-10" data-reveal>
@@ -401,6 +322,114 @@ dialog.modal[open] { animation: pageIn .3s ease both; }
    </form></div>
  </div>
 </section>
+</div>
+<div class="view" id="view-e5" data-view="e5" hidden>
+
+<section class="max-w-6xl mx-auto px-4 pt-10 pb-4">
+ <div class="card p-8 sm:p-10" data-reveal><span class="chip mb-3">Production et fourniture de services informatiques</span>
+  <h1 class="text-4xl sm:text-5xl font-extrabold mb-4">Épreuve E5</h1>
+  <p class="text-lg max-w-3xl">L'épreuve E5 évalue ma capacité à répondre aux besoins d'une organisation en assurant la production et la fourniture de services informatiques. Elle prend la forme d'une présentation orale de 30 minutes à partir de mon portfolio : le jury évalue les compétences du référentiel à travers les réalisations listées dans mon tableau de synthèse.</p></div>
+</section>
+
+<section class="max-w-6xl mx-auto px-4 py-8" id="competences-e5" hidden>
+ <div data-reveal><h2 class="text-3xl sm:text-4xl font-extrabold mb-2">Les compétences évaluées</h2><p class="text-lg max-w-3xl text-[color:var(--muted)]">Six compétences du référentiel, reprises du tableau de synthèse.</p></div>
+ <div id="e5-competences" class="grid md:grid-cols-2 gap-4 mt-6"></div>
+</section>
+
+
+
+<section class="max-w-6xl mx-auto px-4 py-8" id="tableau">
+ <div class="card p-8 sm:p-10 bg-gradient-to-br from-white to-[color:var(--ciel-l)]" data-reveal>
+  <h2 class="text-3xl font-extrabold mb-2">Mon tableau de synthèse</h2>
+  <p class="text-lg max-w-3xl mb-5">Le tableau recense mes réalisations (en formation et en milieu professionnel) et les relie aux compétences évaluées.</p>
+  <div class="flex flex-wrap gap-3">
+   <a class="btn btn-primary" href="assets/documents/tableau-synthese.pdf" download><i data-lucide="download" aria-hidden="true"></i>Télécharger le tableau (PDF)</a>
+  </div>
+  <div class="viewer mt-4" data-src="assets/documents/tableau-synthese.pdf" data-title="Aperçu du tableau de synthèse">
+ <button class="btn btn-ghost viewer-toggle" aria-expanded="false" data-open="Visualiser le tableau dans la page" data-close="Masquer l'aperçu"><i data-lucide="eye" aria-hidden="true"></i><span>Visualiser le tableau dans la page</span></button>
+ <div class="viewer-zone mt-3" hidden></div></div>
+ </div>
+</section>
+
+<section class="max-w-6xl mx-auto px-4 py-8" id="realisations-formation">
+ <div data-reveal><h2 class="text-3xl sm:text-4xl font-extrabold mb-3 underline decoration-4 underline-offset-8 decoration-[color:var(--petrole)]">Réalisations en cours de formation</h2><p class="text-lg max-w-3xl text-[color:var(--muted)]">Mes projets et travaux pratiques réalisés à INGETIS.</p></div>
+  <div id="e5-realisations-formation" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6"></div>
+</section>
+
+<section class="max-w-6xl mx-auto px-4 py-8" id="realisations-pro">
+ <div data-reveal><h2 class="text-3xl sm:text-4xl font-extrabold mb-3 underline decoration-4 underline-offset-8 decoration-[color:var(--petrole)]">Réalisations en milieu professionnel</h2><p class="text-lg max-w-3xl text-[color:var(--muted)]">Mes missions réalisées en stage et en entreprise.</p></div>
+  <div id="e5-realisations-pro" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6"></div>
+</section>
+
+</div>
+<div class="view" id="view-e6" data-view="e6" hidden>
+
+<section class="max-w-6xl mx-auto px-4 pt-10 pb-4">
+ <div class="card p-8 sm:p-10" data-reveal><span class="chip chip-violet mb-3">Administration des systèmes et des réseaux · cybersécurité</span>
+  <h1 class="text-4xl sm:text-5xl font-extrabold mb-4">Épreuve E6</h1>
+  <p class="text-lg max-w-3xl">L'épreuve E6 (session 2026) du BTS SIO option SISR évalue ma capacité à <strong>concevoir</strong>, <strong>déployer</strong> et <strong>administrer</strong> une infrastructure réseau complète.</p>  <p class="text-lg max-w-3xl mt-3">Je présente deux situations : une sur le réseau et une sur les systèmes. Chacune suit les mêmes rubriques, du contexte jusqu'à la documentation technique téléchargeable.</p></div>
+</section>
+<section class="max-w-6xl mx-auto px-4 py-8">
+ <div id="e6-tabs" role="tablist" aria-label="Situations professionnelles" class="flex flex-wrap gap-3 mb-6"></div>
+ <div id="e6-panels"></div>
+</section>
+
+</div>
+<div class="view" id="view-projets" data-view="projets" hidden>
+
+<section class="max-w-6xl mx-auto px-4 pt-10 pb-4">
+ <div class="card p-8 sm:p-10" data-reveal><h1 class="text-4xl sm:text-5xl font-extrabold mb-4">Mes projets informatiques</h1>
+  <p class="text-lg max-w-3xl">Mes projets personnels et les projets réalisés pendant ma formation, classés par domaine. Chaque projet se consulte individuellement, avec sa présentation et sa documentation.</p></div>
+</section>
+<section class="max-w-6xl mx-auto px-4 py-8">
+ <div id="filtres-projets" class="flex flex-wrap gap-2 mb-8" role="group" aria-label="Filtrer par catégorie"></div>
+ <div id="projets-sections"></div>
+</section>
+
+</div>
+<div class="view" id="view-veille" data-view="veille" hidden>
+
+<section class="max-w-6xl mx-auto px-4 pt-10 pb-4">
+ <div class="card p-8 sm:p-10" data-reveal><h1 class="text-4xl sm:text-5xl font-extrabold mb-4">Veille technologique</h1>
+  <p class="text-lg max-w-3xl">Je suis l'actualité de la cybersécurité et de l'administration système pour rester à jour face aux menaces et aux outils de mon domaine.</p></div>
+</section>
+<section class="max-w-6xl mx-auto px-4 py-8">
+ <div class="grid md:grid-cols-2 gap-5">
+  <article class="card p-6" data-reveal><span class="ico mb-3"><i data-lucide="search" aria-hidden="true"></i></span><h2 class="text-xl font-bold mb-2">Qu'est-ce que la veille technologique ?</h2>
+   <p>La veille technologique consiste à collecter, trier et analyser régulièrement des informations techniques pour rester à jour face aux évolutions de son domaine (nouvelles menaces, correctifs, outils, réglementations).</p></article>
+   <article class="card p-6" data-reveal><span class="ico mb-3"><i data-lucide="route" aria-hidden="true"></i></span><h2 class="text-xl font-bold mb-2">Ma méthodologie</h2>
+   <p class="leading-relaxed">Pour ma veille technologique, j'utilise principalement <strong>Google Actualités</strong> pour suivre les dernières informations, le <strong>CERT-FR</strong> pour les alertes de sécurité officielles, <strong>IT-Connect</strong> pour les tutoriels francophones, et <strong>LinkedIn</strong> pour suivre de vrais experts en cybersécurité et en administration système.</p></article>
+ </div>
+ <div class="card p-6 sm:p-8 mt-5" data-reveal>
+  <span class="chip chip-violet mb-3"><i data-lucide="target" aria-hidden="true"></i>Mon thème de veille</span>
+  <h2 class="text-2xl sm:text-3xl font-extrabold mb-3">La cybersécurité des infrastructures informatiques</h2>
+  <p class="text-lg leading-relaxed max-w-3xl">Ce thème se présente sur <strong>deux thématiques</strong> : la <strong>cybersécurité des systèmes d'exploitation</strong> et l'<strong>automatisation de l'administration système</strong>.</p>
+ </div>
+</section>
+<section class="max-w-6xl mx-auto px-4 py-8" id="veille-themes">
+ <div id="veille-themes-liste"></div>
+</section>
+<section class="max-w-6xl mx-auto px-4 py-8" id="veille-outils">
+ <h2 class="text-3xl font-extrabold mb-5" data-reveal>Mes outils de veille</h2>
+ <div id="veille-outils-liste" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+</section>
+
+</div>
+<div class="view" id="view-certifications" data-view="certifications" hidden>
+
+<section class="max-w-6xl mx-auto px-4 pt-10 pb-4">
+ <div class="card p-8 sm:p-10" data-reveal><h1 class="text-4xl sm:text-5xl font-extrabold mb-4">Mes certifications</h1>
+  <p class="text-lg max-w-3xl">Mes certifications obtenues et celles que je prépare, avec leur justificatif en PDF.</p></div>
+</section>
+<section class="max-w-6xl mx-auto px-4 py-8"><h2 class="text-3xl font-extrabold mb-5" data-reveal>Certifications obtenues</h2>
+ <div id="certifs-obtenues" class="grid lg:grid-cols-2 gap-6"></div></section>
+<section class="max-w-6xl mx-auto px-4 py-8"><h2 class="text-3xl font-extrabold mb-2" data-reveal>Certifications en préparation</h2>
+<p class="mb-5 text-[color:var(--muted)]">Parcours que je suis actuellement.</p>
+ <div id="certifs-prep" class="grid lg:grid-cols-2 gap-6"></div></section>
+</div>
+<div class="view" id="view-contact" data-view="contact" hidden>
+
+
 
 </div>
 </main>
@@ -426,7 +455,7 @@ window.CONFIG = {
   cv: 'assets/documents/MON_CV.pdf',
   tableauPdf: 'assets/documents/tableau-synthese.pdf',
   tableauXlsx: 'assets/documents/tableau-synthese-vierge.xlsx',
-  // photo: '../assets/images/photo-esli.PNG',
+    photo: 'assets/images/photo-esli.PNG',
 };
 
 /* Statuts possibles pour une mission : realise | observe | decouvert | confirm (à confirmer) */
@@ -440,16 +469,17 @@ window.STATUTS = {
 window.DATA = {
 
   /* ---------- Expériences (frise de l'accueil) ---------- */
-  experiences: [
-   
-    { id: 'jtb', lieu: 'JTB', periode: '29 juin – 31 juillet 2026', type: 'Expérience professionnelle',
-      resume: 'Tâches administratives et suivi par tableaux.',
+   experiences: [
+    { id: 'jtb', lieu: 'JTB SARL', periode: '29 juin – 31 juillet 2026', type: 'Stage',
+      resume: 'Assistante informatique.',
       missions: [
-        { t: 'Participation à des tâches administratives', s: 'confirm' },
-        { t: 'Gestion de tableaux de suivi', s: 'confirm' }
+        { t: "Utilisation constante d'Office 365", s: 'confirm' },
+        { t: 'Création de tableaux de suivi via Excel', s: 'confirm' },
+        { t: 'Suivi des activités des équipes et des tâches administratives via Excel', s: 'confirm' },
+        { t: 'Mise à jour des tableaux de suivi et des procédures de demandes administratives', s: 'confirm' }
       ] },
     { id: 'mairie', lieu: "Mairie d'Athis-Mons", periode: 'Du 2 novembre au 4 décembre 2026', type: 'Stage en cours',
-      resume: 'Informatique, systèmes, réseaux et assistance aux utilisateurs.',
+      resume: 'Technicienne support informatique.',
       missions: [
         { t: 'Gestion des demandes utilisateurs', s: 'confirm' },
         { t: "Assistance sur les problèmes d'impression", s: 'confirm' },
@@ -458,25 +488,26 @@ window.DATA = {
         { t: 'Participation au déploiement du parc informatique', s: 'confirm' },
         { t: 'Inventaire du parc informatique', s: 'confirm' },
         { t: 'Découverte du fonctionnement de GLPI', s: 'decouvert' },
-        { t: "Utilisation de TeamViewer pour l'assistance à distance", s: 'confirm' }
+        { t: "Utilisation de TeamViewer pour l'assistance à distance", s: 'confirm' },
+        { t: 'Installation et configuration de logiciels et de postes de travail', s: 'confirm' },
+        { t: 'Maintenance et support technique des équipements informatiques', s: 'confirm' }
       ] }
   ],
 
   /* ---------- Entreprises d'accueil ---------- */
   entreprises: [
-    { id: 'eslsca', nom: 'ESLSCA Business School', image: 'assets/images/entreprises/eslsca.jpg',
-      infos: { 'Type': 'École de commerce', 'Ville': '', 'Activité': '', 'Effectif': '', "Service d'accueil": '', 'Mon rôle': 'Intervention sur postes HP EliteBook et imprimantes réseau HP LaserJet' } },
-    { id: 'jtb', nom: 'JTB', image: 'assets/images/entreprises/jtb.jpg',
-      infos: { 'Type': '', 'Ville': '', 'Activité': '', 'Effectif': '', "Service d'accueil": '', 'Mon rôle': 'Tâches administratives et gestion de tableaux de suivi' } },
-    { id: 'mairie', nom: "Mairie d'Athis-Mons", image: 'assets/images/entreprises/mairie-athis-mons.jpg',
-      infos: { 'Type': 'Collectivité territoriale (commune)', 'Ville': 'Athis-Mons', 'Activité': '', 'Effectif': '', "Service d'accueil": 'Service informatique', 'Mon rôle': 'Assistance aux utilisateurs, déploiement et inventaire du parc' } }
+    
+    { id: 'jtb', nom: 'JTB SARL', image: '',
+      infos: { 'Type': 'Entreprise du bâtiment', 'Ville': 'Chelles 77500', "Service d'accueil": 'Administration', 'Mon rôle': 'Tâches administratives et gestion de tableaux de suivi' } },
+    
+    { id: 'mairie', nom: "Mairie d'Athis-Mons", image: 'assets/images/entreprises/mairie-athis-mons.png',
+      infos: { 'Type': 'Collectivité territoriale (commune)', 'Ville': 'Athis-Mons 91200', "Service d'accueil": 'Service informatique', 'Mon rôle': 'Assistance aux utilisateurs et support technique.' } }
   ],
 
   /* ---------- Parcours académique ---------- */
-  parcours: [
+    parcours: [
     { annee: '2025 – 2027', titre: 'BTS SIO, option SISR', lieu: 'INGETIS, Paris', detail: 'Solutions d\'infrastructure, systèmes et réseaux.' },
-    { annee: '', titre: '', lieu: '', detail: '' },   // ← baccalauréat ou diplôme précédent
-    { annee: '', titre: '', lieu: '', detail: '' }    // ← autre formation
+    { annee: '2023 – 2024', titre: 'Baccalauréat (série D, scientifique)', lieu: 'Institut La Colombe, Côte d\'Ivoire', detail: 'Mathématiques, physique-chimie.' },
   ],
 
   /* ---------- Compétences : level = nombre de 0 à 100, ou null pour « à évaluer » ---------- */
@@ -497,53 +528,118 @@ window.DATA = {
     { titre: 'Travailler en mode projet', icone: 'kanban', points: ['Analyser les objectifs et l\'organisation d\'un projet', 'Planifier les activités', 'Évaluer les indicateurs de suivi et analyser les écarts'] },
     { titre: 'Mettre à disposition des utilisateurs un service informatique', icone: 'rocket', points: ['Réaliser les tests d\'intégration et d\'acceptation', 'Déployer un service', 'Accompagner les utilisateurs'] },
     { titre: 'Organiser son développement professionnel', icone: 'compass', points: ['Mettre en place son environnement d\'apprentissage personnel', 'Mettre en œuvre des outils et stratégies de veille', 'Gérer son identité professionnelle', 'Développer son projet professionnel'] }
+  
   ],
 
   /* ---------- E5 : réalisations (8 champs demandés) ---------- */
-  e5Realisations: [
-    { id: 'r-mairie', lieu: 'Milieu professionnel', titre: "Assistance aux utilisateurs, mairie d'Athis-Mons",
-      contexte: "Stage au service informatique de la mairie d'Athis-Mons (2 novembre – 4 décembre 2026).", objectif: '',
-      missions: ['Gestion des demandes utilisateurs', "Assistance sur les problèmes d'impression", 'Diagnostic des problèmes de connectivité', 'Résolution des problèmes liés aux postes informatiques', 'Déploiement et inventaire du parc informatique'],
-      competences: [], outils: ['GLPI (découverte)', 'TeamViewer'], resultat: '', preuves: [] },
-    { id: 'r-eslsca', lieu: 'Milieu professionnel', titre: 'Maintenance de postes et d\'imprimantes, ESLSCA',
-      contexte: 'Stage de mars à juin 2025 à ESLSCA Business School.', objectif: '',
-      missions: ['Intervention sur des ordinateurs HP EliteBook', 'Intervention sur des imprimantes réseau HP LaserJet', 'Utilisation des outils Microsoft Office'],
-      competences: [], outils: ['HP EliteBook', 'HP LaserJet', 'Microsoft Office'], resultat: '', preuves: [] },
-    { id: 'r-a1', lieu: 'En formation', titre: 'Active Directory', contexte: '', objectif: '', missions: [], competences: [], outils: [], resultat: '', preuves: [] },
-    { id: 'r-a2', lieu: 'En formation', titre: 'GLPI : gestion de parc et assistance', contexte: '', objectif: '', missions: [], competences: [], outils: [], resultat: '', preuves: [] },
-    { id: 'r-a3', lieu: 'En formation', titre: 'Cybersécurité', contexte: '', objectif: '', missions: [], competences: [], outils: [], resultat: '', preuves: [] },
-    { id: 'r-a4', lieu: 'En formation', titre: 'Réseau Cisco', contexte: '', objectif: '', missions: [], competences: [], outils: [], resultat: '', preuves: [] }
+   e5Realisations: [
+    /* ----- En formation ----- */
+    { id: 'f-vmware', logo: true, lieu: 'En formation', categorie: 'Virtualisation et services réseau', titre: 'VMware : Windows, DNS et DHCP',
+      resume: "Utilisation de VMware pour créer des machines virtuelles : installation de Windows, puis installation et configuration des services DNS et DHCP.",
+      contexte: "Travaux pratiques réalisés en formation (BTS SIO option SISR, INGETIS).",
+      objectif: "Installer et configurer des services réseau (DNS et DHCP) sur des machines virtuelles.",
+      missions: ['Créer des machines virtuelles avec VMware', 'Installer Windows', 'Installer et configurer le service DNS', 'Installer et configurer le service DHCP'],
+      competences: ['Gérer le patrimoine informatique : recenser et identifier les ressources numériques', "Mettre à disposition des utilisateurs un service informatique : réaliser les tests d'intégration et d'acceptation d'un service, déployer un service"],
+      outils: ['VMware', 'Windows', 'DNS', 'DHCP'],
+      resultat: "Les services DNS et DHCP sont installés et configurés sur la machine virtuelle. Le poste client obtient sa configuration IP et communique avec le serveur.", preuves: [],
+      image: 'assets/images/realisations/vmware.png', liens: [] },
+    { id: 'f-cisco', logo: true, lieu: 'En formation', categorie: 'Réseaux informatiques', titre: 'Réseau Cisco : vérification de la communication',
+      resume: "Vérification de la communication réseau entre des ordinateurs reliés par un switch et un routeur Cisco.",
+      contexte: "Travaux pratiques réalisés en formation (BTS SIO option SISR, INGETIS).",
+      objectif: "Vérifier que des ordinateurs reliés par un switch et un routeur communiquent correctement.",
+      missions: ['Relier des ordinateurs à un switch et à un routeur', 'Vérifier la communication réseau entre les ordinateurs'],
+      competences: ['Gérer le patrimoine informatique : recenser et identifier les ressources numériques', "Mettre à disposition des utilisateurs un service informatique : réaliser les tests d'intégration et d'acceptation d'un service, déployer un service"],
+      outils: ['Cisco', 'Configuration'],
+      resultat: "Les ordinateurs reliés par le switch et le routeur Cisco communiquent entre eux : la communication est vérifiée par des tests ping.", preuves: [],
+      image: 'assets/images/realisations/cisco.png', liens: [] },
+
+    /* ----- En milieu professionnel ----- */
+    { id: 'p-impression', logo: true, lieu: 'Milieu professionnel', categorie: 'Support informatique', titre: 'Impression et copieurs',
+      resume: "Procédure d'impression privée sur copieur Kyocera pour les utilisateurs, et vérification de l'état des imprimantes.",
+      contexte: "Stage au service informatique de la mairie d'Athis-Mons (du 2 novembre au 4 décembre 2026). Les agents signalaient régulièrement des problèmes d'impression sur les copieurs Kyocera.",
+      objectif: "Permettre aux utilisateurs d'imprimer leurs documents de façon confidentielle et s'assurer du bon fonctionnement des imprimantes.",
+      missions: ["Procédure d'impression privée sur copieur Kyocera", "Vérification de l'état des imprimantes"],
+      competences: ["Gérer le patrimoine informatique : recenser et identifier les ressources numériques", "Répondre aux incidents et aux demandes d'assistance et d'évolution : collecter, suivre et orienter des demandes, traiter des demandes concernant les services réseau et système", "Mettre à disposition des utilisateurs un service informatique : accompagner les utilisateurs dans la mise en place d'un service"],
+      outils: ['Kyocera', 'Imprimantes réseau'],
+      resultat: "Une procédure d'impression privée claire a été rédigée pour les utilisateurs, et l'état des imprimantes a été contrôlé pour détecter les anomalies.", preuves: [],
+      image: 'assets/images/realisations/impression.png',
+      liens: [
+        { label: "Procédure impression privée Kyocera", url: 'assets/documents/realisations/impression-privee-kyocera.pdf' },
+        { label: "Vérification de l'état des imprimantes", url: 'assets/documents/realisations/verification-imprimantes.pdf' }
+      ] },
+    { id: 'p-poste', logo: true, lieu: 'Milieu professionnel', categorie: 'Support informatique', titre: 'Poste de travail et Microsoft 365',
+      resume: "Préparation, configuration et installation de postes de travail et d'imprimantes, partage et installation du calendrier Outlook pour les utilisateurs, et suivi des activités avec Office 365.",
+      contexte: "Stage au service informatique de la mairie d'Athis-Mons (du 2 novembre au 4 décembre 2026), et stage chez JTB SARL (du 29 juin au 31 juillet 2026) pour l'utilisation d'Office 365.",
+      objectif: "Mettre à disposition des utilisateurs des postes de travail opérationnels et des outils de travail partagés.",
+      missions: ['Préparation, configuration et installation de postes de travail', "Installation et configuration d'imprimantes", 'Partage et installation du calendrier Outlook pour les utilisateurs', 'Suivi des activités avec Office 365'],
+      competences: ["Gérer le patrimoine informatique : recenser et identifier les ressources numériques", "Répondre aux incidents et aux demandes d'assistance et d'évolution : traiter des demandes concernant les services réseau et système, applicatifs"],
+      outils: ['Windows 11', 'Outlook', 'Office 365'],
+      resultat: "Les postes de travail et les imprimantes sont installés et prêts à l'emploi, et les utilisateurs ont accès au calendrier Outlook partagé. Les procédures rédigées permettent de refaire ces opérations.", preuves: [],
+      image: 'assets/images/realisations/poste-travail.jpg',
+      liens: [
+        { label: "Procédure installation d'un poste de travail et d'une imprimante", url: 'assets/documents/realisations/preparation-poste.pdf' },
+        { label: 'Procédure partage du calendrier Outlook', url: 'assets/documents/realisations/calendrier-outlook.pdf' }
+      ] },
+    { id: 'p-winserver', logo: true, lieu: 'Milieu professionnel', categorie: 'Administration systèmes', titre: 'Windows Server : suppression de dossiers bloqués',
+      resume: "Procédure pour forcer la suppression de dossiers bloqués par des problèmes de droits sur un Windows Server.",
+      contexte: "Stage au service informatique de la mairie d'Athis-Mons (du 2 novembre au 4 décembre 2026). Des dossiers stockés sur un serveur Windows ne pouvaient plus être supprimés à cause de problèmes de droits.",
+      objectif: "Supprimer les dossiers bloqués tout en respectant les droits d'accès du serveur.",
+      missions: ['Forcer la suppression de dossiers bloqués par des problèmes de droits'],
+      competences: ["Gérer le patrimoine informatique : mettre en place et vérifier les niveaux d'habilitation associés à un service", "Répondre aux incidents et aux demandes d'assistance et d'évolution : traiter des demandes concernant les services réseau et système"],
+      outils: ['Windows Server'],
+      resultat: "Les dossiers bloqués ont été supprimés, et une procédure a été rédigée pour traiter ce type de problème à l'avenir.", preuves: [],
+      image: 'assets/images/realisations/windows-server.png',
+      liens: [
+        { label: 'Procédure suppression forcée de dossiers', url: 'assets/documents/realisations/suppression-dossiers-windows-server.pdf' }
+      ] }
   ],
+
+  
 
   /* ---------- E6 : deux situations professionnelles ---------- */
   e6: [
-    { id: 's1', onglet: 'Situation 1 · Réseau', titre: '', contexte: '', environnement: '', problematique: '', objectifs: '',
-      travail: '', outils: [], competences: [], procedure: [], resultats: '',
+    { id: 's1', onglet: 'Situation 1 · Réseau',
+      titre: "Configuration et interconnexion de réseaux avec Cisco Packet Tracer",
+      contexte: "Dans le cadre de ma formation en BTS SIO option SISR à INGETIS, j'ai réalisé un travail pratique de configuration d'une infrastructure réseau avec Cisco Packet Tracer.",
+      environnement: ['Cisco Packet Tracer', 'Routeur Cisco', 'Commutateurs Cisco 2960', 'Postes clients', 'Serveur DHCP', 'VLAN 10 et VLAN 20'],
+      problematique: "Comment organiser plusieurs réseaux logiques sur une même infrastructure physique et permettre aux équipements d'obtenir une configuration IP et de communiquer entre eux ?",
+      objectifs: ['Créer et organiser des VLAN', 'Configurer les liaisons trunk entre les équipements', 'Configurer le routage inter-VLAN', 'Mettre en place un relais DHCP', 'Vérifier la communication entre les réseaux'],
+      travail: ['Création des VLAN 10 et VLAN 20', 'Affectation des ports des commutateurs aux VLAN correspondants', 'Configuration des liaisons trunk', 'Configuration des sous-interfaces du routeur', "Configuration de l'adresse IP du serveur DHCP", 'Configuration du relais DHCP avec la commande ip helper-address', 'Vérification de la connectivité avec des tests réseau'],
+      outils: ['Cisco Packet Tracer', 'Routeur Cisco', 'Commutateurs', 'VLAN', 'Trunk', 'DHCP', 'Routage inter-VLAN'],
+      competences: ['Administrer et configurer une infrastructure réseau', 'Mettre en place une segmentation logique avec les VLAN', 'Configurer le routage entre plusieurs réseaux', 'Mettre en œuvre un service DHCP', 'Tester et diagnostiquer la connectivité réseau'],
+      procedure: ['Création de la topologie réseau', 'Création des VLAN sur les commutateurs et affectation des ports aux réseaux correspondants', 'Configuration des liaisons trunk pour transporter les VLAN entre les équipements', 'Configuration des sous-interfaces du routeur pour assurer le routage inter-VLAN', "Mise en place du relais DHCP pour que les postes clients obtiennent leur configuration IP auprès du serveur DHCP"],
+      resultats: "Les résultats sont vérifiés à l'aide des commandes de contrôle des VLAN, des interfaces et des tests de communication par ping. Les résultats exacts sont présentés dans les captures d'écran.",
       captures: [{ src: 'assets/images/e6/s1-capture-1.png', alt: 'Capture d\'écran 1 de la situation 1' }, { src: 'assets/images/e6/s1-capture-2.png', alt: 'Capture d\'écran 2 de la situation 1' }],
       schemas: [{ src: 'assets/images/e6/s1-schema-1.png', alt: 'Schéma technique de la situation 1' }],
       pdf: 'assets/documents/situations-e6/situation-1.pdf' },
-    { id: 's2', onglet: 'Situation 2 · Système', titre: '', contexte: '', environnement: '', problematique: '', objectifs: '',
-      travail: '', outils: [], competences: [], procedure: [], resultats: '',
+        { id: 's2', onglet: 'Situation 2 · Système',
+      titre: "Installation et administration d'un environnement serveur virtualisé avec VMware Workstation",
+      contexte: "Dans le cadre de ma formation en BTS SIO option SISR à INGETIS, j'ai réalisé des travaux pratiques d'administration système à l'aide de VMware Workstation.",
+      environnement: ['VMware Workstation', 'Une machine virtuelle Windows Server', 'Une machine virtuelle poste client', 'Environnement réseau virtuel'],
+      problematique: "Comment mettre en place un environnement serveur virtualisé et permettre à un poste client d'accéder aux services réseau proposés par le serveur ?",
+      objectifs: ['Utiliser un environnement de virtualisation', 'Administrer une machine Windows Server', 'Configurer les services réseau étudiés en formation', 'Vérifier la communication entre le serveur et le poste client'],
+      travail: ['Démarrage et vérification de la machine virtuelle serveur', 'Vérification de la configuration matérielle et réseau', 'Installation et configuration des services DNS et DHCP sous Windows Server', 'Vérification de la configuration IP du poste client', 'Tests de communication entre le serveur et le poste client'],
+      outils: ['VMware Workstation', 'Windows Server', 'Windows (poste client)', 'DNS', 'DHCP'],
+      competences: ['Installer et configurer un environnement virtualisé', 'Administrer un système serveur', 'Configurer et vérifier les services réseau', 'Diagnostiquer les problèmes de communication entre machines'],
+      procedure: ['Sélection de la machine virtuelle serveur dans VMware Workstation', 'Démarrage de la machine et vérification de sa configuration matérielle et réseau', 'Contrôle des services configurés sur le serveur', 'Démarrage du poste client, vérification de sa configuration réseau et test de sa communication avec le serveur'],
+      resultats: "Vérification de la configuration IP du poste client et tests de communication entre le client et le serveur.",
       captures: [{ src: 'assets/images/e6/s2-capture-1.png', alt: 'Capture d\'écran 1 de la situation 2' }, { src: 'assets/images/e6/s2-capture-2.png', alt: 'Capture d\'écran 2 de la situation 2' }],
       schemas: [{ src: 'assets/images/e6/s2-schema-1.png', alt: 'Schéma technique de la situation 2' }],
       pdf: 'assets/documents/situations-e6/situation-2.pdf' }
   ],
 
   /* ---------- Projets ---------- */
-  categoriesProjets: ['Administration systèmes', 'Réseaux informatiques', 'Cybersécurité', 'Support informatique', 'Virtualisation', 'Scripts et automatisation'],
+  categoriesProjets: ['Support informatique'],
   projets: [
-    { id: 'a1', categorie: 'Administration systèmes', titre: 'Active Directory', icone: 'users-round', couverture: 'assets/images/projets/a1.jpg',
-      resume: '', contexte: '', objectif: '', architecture: '', technologies: ['Windows Server', 'Active Directory'], etapes: [], difficultes: '', solutions: '', resultats: '',
-      captures: [{ src: 'assets/images/projets/a1-capture-1.png', alt: 'Capture du projet Active Directory' }], pdf: 'assets/documents/projets/projet-a1.pdf' },
-    { id: 'a2', categorie: 'Support informatique', titre: 'GLPI : gestion de parc et assistance', icone: 'ticket', couverture: 'assets/images/projets/a2.jpg',
-      resume: '', contexte: '', objectif: '', architecture: '', technologies: ['GLPI'], etapes: [], difficultes: '', solutions: '', resultats: '',
-      captures: [{ src: 'assets/images/projets/a2-capture-1.png', alt: 'Capture du projet GLPI' }], pdf: 'assets/documents/projets/projet-a2.pdf' },
-    { id: 'a3', categorie: 'Cybersécurité', titre: 'Cybersécurité', icone: 'shield-check', couverture: 'assets/images/projets/a3.jpg',
-      resume: '', contexte: '', objectif: '', architecture: '', technologies: [], etapes: [], difficultes: '', solutions: '', resultats: '',
-      captures: [{ src: 'assets/images/projets/a3-capture-1.png', alt: 'Capture du projet cybersécurité' }], pdf: 'assets/documents/projets/projet-a3.pdf' },
-    { id: 'a4', categorie: 'Réseaux informatiques', titre: 'Réseau Cisco', icone: 'network', couverture: 'assets/images/projets/a4.jpg',
-      resume: '', contexte: '', objectif: '', architecture: '', technologies: ['Cisco'], etapes: [], difficultes: '', solutions: '', resultats: '',
-      captures: [{ src: 'assets/images/projets/a4-capture-1.png', alt: 'Capture du projet réseau Cisco' }], pdf: 'assets/documents/projets/projet-a4.pdf' }
+    { id: 'a2', type: 'personnel', categorie: 'Support informatique', titre: "Déploiement d'une solution GLPI de gestion de parc informatique", icone: 'ticket', couverture: 'assets/images/projets/glpi.png',
+      enCours: true, domaine: 'Administration systèmes et réseaux',
+      environnement: 'VMware Workstation, Ubuntu Server, Apache, PHP, MariaDB et GLPI.',
+      resume: "Ce projet consiste à déployer une solution GLPI dans un environnement virtualisé à l'aide de VMware Workstation. L'objectif est de mettre en place une plateforme centralisée permettant de gérer un parc informatique, d'assurer le suivi des équipements et de traiter les incidents utilisateurs.",
+      objectifs: ['Créer et configurer une machine virtuelle Ubuntu Server', 'Installer et administrer les services nécessaires au fonctionnement de GLPI', "Déployer et configurer l'application GLPI", "Gérer les utilisateurs, les profils et les droits d'accès", "Réaliser l'inventaire des équipements informatiques", "Créer, affecter et suivre les tickets d'incidents"],
+      competences: ['Virtualisation et administration Linux', 'Installation et configuration de services serveur', 'Gestion de parc informatique', 'Support et assistance aux utilisateurs', 'Gestion des comptes et sécurisation des accès'],
+      avancement: 'En cours',
+      contexte: '', objectif: '', architecture: '', technologies: ['VMware Workstation', 'Ubuntu Server', 'Apache', 'PHP', 'MariaDB', 'GLPI'], etapes: [], difficultes: '', solutions: '', resultats: '',
+      captures: [{ src: 'assets/images/projets/a2-capture-1.png', alt: 'Capture du projet GLPI' }], pdf: 'assets/documents/projets/projet-a2.pdf' }
   ],
 
   /* ---------- Veille : une fiche par actualité. Ajoute tes articles dans ce tableau. ----------
@@ -570,18 +666,73 @@ window.DATA = {
       obligations: ['RGPD, art. 5 et 6 : principes et bases légales du traitement.', 'RGPD, art. 30 : registre des activités de traitement.', 'RGPD, art. 35 : analyse d\'impact (AIPD) pour les traitements à risque élevé.'],
       recommandations: ['CNIL : guides pratiques et outil d\'analyse d\'impact.', 'ANSSI : aucune recommandation spécifique identifiée pour l\'instant.'], analyse: '' }
   ],
-
-  /* ---------- Certifications ----------
-     obtenues : ajoute ici uniquement les certifications que tu as réellement obtenues. */
+  veilleThemes: [
+    { titre: "Cybersécurité des systèmes d'exploitation",
+      intro: "Comment les vulnérabilités affectent Windows et Active Directory, et comment les administrateurs systèmes s'en protègent au quotidien.",
+      articles: [
+        { sujet: 'Microsoft',   date: 'Novembre 2026',
+          titre: 'Patch Tuesday de novembre 2026 : 1 093 failles corrigées, dont un zero-day Outlook',
+          texte: "Chaque mois, Microsoft publie ses correctifs de sécurité. Le 10 novembre 2026, 1 093 vulnérabilités ont été corrigées, dont 63 critiques, ainsi qu'un zero-day Outlook (CVE-2026-124194) déjà exploité par des pirates : il suffit d'ouvrir un fichier Office piégé pour que le hash du mot de passe de l'utilisateur (NTLMv2) soit envoyé à l'attaquant. Pour un administrateur, cela impose de tester puis de déployer rapidement les mises à jour de Windows et d'Office sur tout le parc.",
+          image: 'assets/images/veille/microsoft.png',
+          sources: [{ nom: 'tenable.com', url: 'https://www.tenable.com/blog/microsoft-november-2026-patch-tuesday-addresses-1093-cves-cve-2026-124194' }] },
+        { sujet: 'Entra ID', date: 'Novembre 2026',
+          titre: 'Entra Connect Health : une faille a exposé les e-mails des administrateurs de tenants Microsoft',
+          texte: "Entra Connect Health supervise la synchronisation entre l'Active Directory local et Entra ID (l'annuaire cloud de Microsoft). Une faille de son API, présente du 23 juillet au 19 novembre 2026, a permis de lire des informations sur certains tenants : e-mails des administrateurs, nom et identifiant du tenant, état de la synchronisation. Aucun mot de passe ni la topologie de l'AD n'ont fuité, mais ces données facilitent le phishing ciblé contre les administrateurs : il faut donc se méfier des fausses alertes demandant des identifiants.",
+          image: 'assets/images/veille/active-directory.png',
+          sources: [{ nom: 'it-connect.tech', url: 'https://www.it-connect.tech/entra-connect-health-flaw-exposed-microsoft-tenant-admin-emails/' }] },
+        { sujet: 'Ransomware', date: 'Septembre 2026',
+          titre: 'Ransomware PAYLOAD : une entreprise paralysée avec deux GPO, sans aucun fichier chiffré',
+          texte: "Après avoir obtenu des droits d'administrateur du domaine, les attaquants ont créé deux stratégies de groupe (GPO) liées à la racine du domaine : elles ont affiché la demande de rançon sur tous les postes et désactivé le pare-feu Windows. L'analyse de Kaspersky montre que toute l'attaque s'est déroulée dans l'Active Directory. Il faut donc surveiller les modifications de GPO et du dossier SYSVOL, et protéger les comptes à privilèges.",
+          image: 'assets/images/veille/ransomware.jpg',
+          sources: [{ nom: 'it-connect.fr', url: 'https://www.it-connect.fr/ransomware-payload-gpo-active-directory-sans-chiffrement/' }] }
+      ] },
+    { titre: "Automatisation de l'administration système",
+      intro: "Les outils et méthodes modernes pour gérer, déployer et superviser des systèmes Linux et Windows de façon plus efficace.",
+      articles: [
+        { sujet: 'PowerShell', date: 'Novembre 2026',
+          titre: 'PowerShell 7 arrive dans Windows, PowerShell 5.1 devient obsolète',
+          texte: "Le 17 novembre 2026, Microsoft a annoncé que PowerShell 7 sera intégré à la prochaine version de Windows et que Windows PowerShell 5.1 est désormais déprécié. Windows Server 2025 et Windows 11 26H2 sont les dernières versions à l'activer par défaut ; il deviendra ensuite une fonctionnalité optionnelle, puis sera retiré. Pour un administrateur, il faut recenser les scripts et tâches planifiées qui lancent powershell.exe et vérifier leur compatibilité avec pwsh.exe (PowerShell 7).",
+          image: 'assets/images/veille/powershell.jpg',
+          sources: [{ nom: 'it-connect.tech', url: 'https://www.it-connect.tech/powershell-7-is-coming-to-windows-as-powershell-5-1-is-deprecated/' }] },
+        { sujet: 'GPO', date: 'Septembre 2026',
+          titre: 'Gestion avancée des GPO : déléguer, auditer, sécuriser',
+          texte: "Les stratégies de groupe (GPO) déploient automatiquement des paramètres de configuration sur les postes et serveurs d'un domaine Active Directory. Cette puissance demande de la rigueur : séparer le droit de créer une GPO de celui de la lier au domaine, déléguer leur gestion à un rôle d'administration dédié et audité, et surveiller les événements 5136, 5137 et 5141 ainsi que le dossier SYSVOL, comme le montre l'attaque PAYLOAD.",
+          image: 'assets/images/veille/gpo.jpg',
+          sources: [{ nom: 'it-connect.fr', url: 'https://www.it-connect.fr/ransomware-payload-gpo-active-directory-sans-chiffrement/' }, { nom: 'tutoriel délégation GPO', url: 'https://www.it-connect.fr/active-directory-comment-mettre-en-place-la-delegation-de-la-gestion-des-gpo/' }] }
+      ] }
+  ],
+    veilleOutils: [
+    { nom: 'Google Actualités', sigle: 'GA', couleur: '#8B5E3C', logo: '',
+      texte: "Agrégateur d'actualités personnalisable. Je l'utilise pour suivre en temps réel les articles et alertes sur les mots-clés cybersécurité, Linux et Windows Server.",
+      url: 'https://news.google.com/' },
+    { nom: 'CERT-FR', sigle: 'FR', couleur: '#000091', logo: '',
+      texte: "Centre gouvernemental de veille et d'alerte de l'ANSSI. Je consulte ses avis et alertes de sécurité officiels concernant les systèmes Windows et Linux.",
+      url: 'https://cert.cyber.gouv.fr/' },
+    { nom: 'IT-Connect', sigle: 'IT', couleur: '#1D6FD1', logo: '',
+      texte: "Site francophone d'administration système et de cybersécurité : actualités et tutoriels sur PowerShell, Active Directory, Ansible et la sécurité de Windows et Linux.",
+      url: 'https://www.it-connect.fr/' },
+    { nom: 'LinkedIn', sigle: 'in', couleur: '#0A66C2', logo: '',
+      texte: "Réseau professionnel où je suis des experts en cybersécurité et en administration système pour repérer les tendances et les bonnes pratiques du secteur.",
+      url: 'https://www.linkedin.com/in/esli-m-logbo-884029334/' }
+  ],
+  
+   /* ---------- Certifications ---------- */
   certificationsObtenues: [
-    // { nom: '', organisme: '', description: '', competences: [], date: '', image: 'assets/images/certifications/xxx.png', pdf: 'assets/documents/certifications/xxx.pdf', lien: '' }
+    { nom: 'Atelier RGPD', organisme: 'CNIL',
+      description: "MOOC de la CNIL sur la protection des données personnelles. Consulter mes attestations.",
+      image: 'assets/images/certifications/rgpd.jpg',
+      pdfs: [
+        { label: 'Ouvrir le PDF 1', url: 'assets/documents/certifications/atelier-rgpd-1.pdf' },
+        { label: 'Ouvrir le PDF 2', url: 'assets/documents/certifications/atelier-rgpd-2.pdf' }
+      ] }
   ],
   certificationsEnPreparation: [
-    { nom: 'NDG Linux', organisme: 'Cisco Networking Academy', description: 'Parcours sur l\'administration des systèmes Linux.' },
-    { nom: 'CCNA', organisme: 'Cisco Networking Academy', description: 'Parcours sur les réseaux : commutation, routage, services IP.' },
-    { nom: 'Atelier RGPD', organisme: 'CNIL', description: 'MOOC sur la protection des données personnelles.' },
-    { nom: 'SecNumacadémie', organisme: 'ANSSI', description: 'MOOC sur les fondamentaux de la sécurité du numérique.' },
-    { nom: 'Certification cloud (Azure ou AWS)', organisme: '', description: '' }
+    { nom: 'CCNA', organisme: 'Cisco Networking Academy',
+      description: "Parcours sur les réseaux : commutation, routage et services IP. Parcours en cours.",
+      image: 'assets/images/certifications/CCNA.png',
+      pdfs: [
+        { label: 'Ouvrir le PDF', url: 'assets/documents/certifications/ccna.pdf' }
+      ] }
   ]
 };
 
@@ -617,12 +768,12 @@ window.DATA = {
   const statut = s => { const x = ST[s] || ST.confirm; return `<span class="chip ${x.cls}">${x.label}</span>`; };
   /* Image facultative : si le fichier n'existe pas, le visuel de remplacement reste affiché */
   const visuel = (src, alt, label, cls = '') =>
-    `<div class="visuel ${cls}"><span class="px-3 text-center">${esc(label)}</span><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" onerror="this.remove()"></div>`;
+    `<div class="visuel ${cls}"><span class="px-3 text-center">${esc(label)}</span>${src ? `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" onerror="this.remove()">` : ''}</div>`;
   const refresh = () => { if (window.lucide) window.lucide.createIcons(); observeReveal(); };
 
   /* ---------- Mise en page commune : en-tête et pied de page ---------- */
   const NAV = [['#home', 'Accueil', 'home'], ['#e5', 'Épreuve E5', 'e5'], ['#e6', 'Épreuve E6', 'e6'], ['#projets', 'Projets', 'projets'],
-    ['#veille', 'Veille', 'veille'], ['#certifications', 'Certifications', 'certifications'], ['#contact', 'Contact', 'contact']];
+    ['#veille', 'Veille', 'veille'], ['#certifications', 'Certifications', 'certifications']];
   const links = cls => NAV.map(([h, l, k]) => `<a class="${cls}" href="${h}" data-route="${k}">${l}</a>`).join('');
   const header = $('#site-header');
   if (header) header.innerHTML = `
@@ -636,10 +787,10 @@ window.DATA = {
     </div>`;
   const footer = $('#site-footer');
   if (footer) footer.innerHTML = `
-    <div class="max-w-6xl mx-auto px-4 py-10 text-center text-sm text-[color:var(--muted)]">
-      <p class="font-bold text-[color:var(--petrole-d)]">${fullName()} · Portfolio BTS SIO option SISR · Session 2027</p>
-      <p class="mt-1">${esc(C.ecole)} · © ${new Date().getFullYear()}</p>
-      <p class="mt-3"><a class="underline font-bold text-[color:var(--petrole)]" href="#top">Retour en haut</a></p>
+    <div class="mt-6">
+      <div class="w-full px-4 py-4 text-center text-white text-sm" style="background:linear-gradient(135deg,var(--petrole-d) 0%,var(--petrole) 50%,var(--violet) 100%);padding-bottom:max(1rem, env(safe-area-inset-bottom, 0px))">
+        <p><span class="font-bold">© ${fullName()} - Portfolio BTS SIO SISR</span><span class="opacity-90"> · 2027 Tous droits réservés.</span></p>
+      </div>
     </div>`;
   const burger = $('#burger'), mm = $('#menu-mobile');
   if (burger) burger.addEventListener('click', () => { const open = mm.hidden; mm.hidden = !open; burger.setAttribute('aria-expanded', String(open)); });
@@ -698,8 +849,8 @@ window.DATA = {
 
   /* ----- Accueil ----- */
   function renderHome() {
-    const ph = $('#hero-photo'); if (ph) ph.innerHTML = `<span>${esc(C.prenom.charAt(0))}</span><img src="../assets/images/photo-esli.PNG" alt="Portrait de ${esc(C.prenom)}" onerror="this.remove()">`;
-    const legend = `<div class="flex flex-wrap gap-2 mb-5 text-sm items-center"><span class="font-bold mr-1">Statut des missions :</span>${Object.keys(ST).map(statut).join('')}</div>`;
+    const ph = $('#hero-photo'); if (ph) ph.innerHTML = `<span>${esc(C.prenom.charAt(0))}</span><img src="${esc(C.photo)}"  alt="Portrait de ${esc(C.prenom)}" onerror="this.remove()">`;
+    const legend = '';
     $('#timeline').innerHTML = legend + `<div class="timeline">${D.experiences.map(x => `
       <article class="t-item" data-reveal>
         <div class="card card-hover p-6">
@@ -707,11 +858,11 @@ window.DATA = {
           <h3 class="text-xl font-bold">${esc(x.lieu)}</h3>
           <p class="text-[color:var(--muted)] mb-3">${esc(x.resume)}</p>
           <details class="acc"><summary class="font-bold text-[color:var(--petrole)]">Voir mes missions<span class="chev">${icon('chevron-down')}</span></summary>
-            <ul class="mt-3 space-y-2">${x.missions.map(m => `<li class="flex flex-wrap items-center gap-2">${statut(m.s)}<span>${esc(m.t)}</span></li>`).join('')}</ul></details>
+            <ul class="mt-3 space-y-2 list-disc pl-5">${x.missions.map(m => `<li>${esc(m.t)}</li>`).join('')}</ul></details>
         </div></article>`).join('')}</div>`;
     $('#entreprises').innerHTML = D.entreprises.map(e => `
       <article class="card card-hover overflow-hidden flex flex-col" data-reveal>
-        ${visuel(e.image, 'Illustration : ' + e.nom, e.nom, 'h-40 text-2xl')}
+       ${visuel(e.image, 'Illustration : ' + e.nom, e.nom, 'h-64 text-2xl visuel-logo')}
         <div class="p-6"><h3 class="text-xl font-bold mb-3">${esc(e.nom)}</h3>
           <dl class="space-y-1.5 text-[0.95rem]">${Object.entries(e.infos).map(([k, v]) => `<div><dt class="inline font-bold">${esc(k)} : </dt><dd class="inline">${isEmpty(v) ? T() : esc(v)}</dd></div>`).join('')}</dl></div>
       </article>`).join('');
@@ -732,24 +883,36 @@ window.DATA = {
   }
 
   /* ----- E5 ----- */
-  function renderE5() {
-    $('#e5-competences').innerHTML = D.e5Competences.map((c, i) => `
+    function renderE5() {
+    const comp = $('#e5-competences');
+    if (comp) comp.innerHTML = D.e5Competences.map((c, i) => `
       <details class="acc card p-5" data-reveal><summary><span class="ico">${icon(c.icone)}</span><span class="font-bold text-lg">${i + 1}. ${esc(c.titre)}</span><span class="chev">${icon('chevron-down')}</span></summary>
         <ul class="mt-4 space-y-1.5 list-disc pl-5 text-[0.95rem]">${c.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul></details>`).join('');
-    $('#e5-realisations').innerHTML = D.e5Realisations.map(r => `
-      <article class="card card-hover p-6 flex flex-col" data-reveal>
-        <span class="chip self-start mb-3 ${r.lieu === 'En formation' ? '' : 'chip-violet'}">${esc(r.lieu)}</span>
-        <h3 class="text-xl font-bold mb-2">${esc(r.titre)}</h3>
-        <p class="text-sm mb-1"><strong>Contexte :</strong> ${isEmpty(r.contexte) ? T() : esc(r.contexte)}</p>
-        <p class="text-sm mb-4"><strong>Objectif :</strong> ${isEmpty(r.objectif) ? T() : esc(r.objectif)}</p>
-        <button class="btn btn-ghost mt-auto self-start" data-r="${r.id}">${icon('layout-list')}Voir la fiche complète</button>
-      </article>`).join('');
-    $$('#e5-realisations [data-r]').forEach(b => b.addEventListener('click', () => {
+
+       const realCard = r => `
+      <article class="card card-hover overflow-hidden flex flex-col" data-reveal>
+        ${visuel(r.image || '', 'Illustration : ' + r.titre, r.titre, 'h-52 text-xl' + (r.logo ? ' visuel-logo' : ''))}
+        <div class="p-6 flex flex-col grow">
+          ${r.categorie ? `<p class="text-xs font-extrabold uppercase tracking-wide text-[color:var(--petrole)] mb-2">${esc(r.categorie)}</p>` : ''}
+          <h3 class="text-xl font-bold mb-2">${esc(r.titre)}</h3>
+          <p class="text-sm leading-relaxed mb-3 text-[color:var(--muted)]">${isEmpty(r.resume) ? T('description de la réalisation') : esc(r.resume)}</p>
+          <div class="flex flex-wrap gap-1.5 mb-4">${(r.outils || []).map(o => `<span class="chip">${esc(o)}</span>`).join('')}</div>
+          <div class="mt-auto flex flex-col gap-1.5 items-start">
+            ${(r.liens || []).map(l => `<a class="font-bold text-[color:var(--petrole)] hover:underline" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} →</a>`).join('')}
+            <button class="font-bold text-[color:var(--petrole)] hover:underline text-left" data-r="${r.id}" type="button">Voir la fiche détaillée →</button>
+          </div>
+        </div>
+      </article>`;
+
+    $('#e5-realisations-formation').innerHTML = D.e5Realisations.filter(r => r.lieu === 'En formation').map(realCard).join('');
+    $('#e5-realisations-pro').innerHTML = D.e5Realisations.filter(r => r.lieu !== 'En formation').map(realCard).join('');
+
+    $$('#view-e5 [data-r]').forEach(b => b.addEventListener('click', () => {
       const r = D.e5Realisations.find(x => x.id === b.dataset.r);
       openModal(esc(r.titre), block('Titre', esc(r.titre)) + block('Contexte', val(r.contexte), 'building-2') + block('Objectif', val(r.objectif), 'target') +
         block('Missions', val(r.missions), 'wrench') + block('Compétences mobilisées', val(r.competences, 'compétences du tableau de synthèse'), 'award') +
         block('Outils utilisés', val(r.outils), 'cpu') + block('Résultat obtenu', val(r.resultat), 'circle-check') +
-        block('Preuves et documentation', isEmpty(r.preuves) ? T('liens vers tes preuves (PDF, captures)') : val(r.preuves), 'paperclip'));
+                       ((r.liens || []).length || !isEmpty(r.preuves) ? block('Procédures et documentation', ((r.liens || []).length ? `<div class="flex flex-wrap gap-3">${r.liens.map(l => `<a class="btn btn-primary" href="${esc(l.url)}" target="_blank" rel="noopener">${icon('file-text')}${esc(l.label)}</a>`).join('')}</div>` : '') + (isEmpty(r.preuves) ? '' : val(r.preuves)), 'paperclip') : ''));
     }));
   }
 
@@ -757,25 +920,18 @@ window.DATA = {
   const E6F = [['contexte', 'Contexte professionnel', 'building-2'], ['environnement', 'Environnement technique', 'server'], ['problematique', 'Problématique rencontrée', 'circle-help'],
     ['objectifs', 'Objectifs', 'target'], ['travail', 'Travail réalisé', 'wrench'], ['outils', 'Outils et technologies utilisés', 'cpu'], ['competences', 'Compétences mobilisées', 'award'],
     ['procedure', 'Procédure détaillée', 'list-ordered'], ['resultats', 'Résultats et tests', 'circle-check']];
-  function e6Accordion(s) { /* présentation 1 : accordéons numérotés */
-    const head = `<h3 class="text-2xl font-bold mb-4"><span class="chip mr-2">1</span>Titre : ${isEmpty(s.titre) ? T('titre de la situation') : esc(s.titre)}</h3>`;
-    const items = E6F.map(([k, l, ic], i) => `<details class="acc card p-5" ${i === 0 ? 'open' : ''}><summary><span class="chip">${i + 2}</span><span class="font-bold">${l}</span><span class="chev">${icon('chevron-down')}</span></summary><div class="mt-3 space-y-2">${val(s[k])}</div></details>`).join('');
-    return head + `<div class="grid gap-3">${items}</div>` + e6Tail(s, 11);
+  function e6Pdf(s) {
+    return `<h4 class="text-lg font-bold mt-8 mb-3">Documentation PDF</h4><div class="flex flex-wrap gap-3">${docBtn(s.pdf, 'Télécharger la documentation')}</div>`;
   }
-  function e6Grid(s) { /* présentation 2 : cartes en grille */
+  function e6Grid(s) { /* cartes en grille, puis la documentation PDF */
     const head = `<h3 class="text-2xl font-bold mb-4">${isEmpty(s.titre) ? T('titre de la situation') : esc(s.titre)}</h3>`;
     const cards = E6F.map(([k, l, ic]) => `<article class="card card-hover p-5 ${k === 'procedure' || k === 'travail' ? 'md:col-span-2' : ''}"><div class="flex items-center gap-3 mb-2"><span class="ico">${icon(ic)}</span><h4 class="font-bold">${l}</h4></div><div class="space-y-2 text-[0.95rem]">${val(s[k])}</div></article>`).join('');
-    return head + `<div class="grid md:grid-cols-2 gap-4">${cards}</div>` + e6Tail(s, 11);
-  }
-  function e6Tail(s, n) {
-    return `<h4 class="text-lg font-bold mt-8 mb-3">${n}. Captures d'écran</h4>${gallery(s.captures, 'Capture')}
-      <h4 class="text-lg font-bold mt-8 mb-3">${n + 1}. Schémas techniques</h4>${gallery(s.schemas, 'Schéma')}
-      <h4 class="text-lg font-bold mt-8 mb-3">${n + 2}. Documentation PDF</h4><div class="flex flex-wrap gap-3">${docBtn(s.pdf, 'Télécharger la documentation')}</div>`;
+    return head + `<div class="grid md:grid-cols-2 gap-4">${cards}</div>` + e6Pdf(s);
   }
   function renderE6() {
     const tabs = $('#e6-tabs'), panels = $('#e6-panels');
     tabs.innerHTML = D.e6.map((s, i) => `<button role="tab" class="tab" id="tab-${s.id}" aria-controls="panel-${s.id}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${esc(s.onglet)}</button>`).join('');
-    panels.innerHTML = D.e6.map((s, i) => `<div role="tabpanel" class="panel" id="panel-${s.id}" aria-labelledby="tab-${s.id}" ${i ? 'hidden' : ''}>${i === 0 ? e6Accordion(s) : e6Grid(s)}</div>`).join('');
+    panels.innerHTML = D.e6.map((s, i) => `<div role="tabpanel" class="panel" id="panel-${s.id}" aria-labelledby="tab-${s.id}" ${i ? 'hidden' : ''}>${e6Grid(s)}</div>`).join('');
     const sel = id => { $$('[role=tab]', tabs).forEach(t => { const on = t.id === 'tab-' + id; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; });
       $$('.panel', panels).forEach(p => { p.hidden = p.id !== 'panel-' + id; }); refresh(); };
     tabs.addEventListener('click', e => { const t = e.target.closest('[role=tab]'); if (t) sel(t.id.slice(4)); });
@@ -786,14 +942,24 @@ window.DATA = {
   /* ----- Projets ----- */
   function projetCard(p) {
     return `<article class="card card-hover overflow-hidden flex flex-col" data-reveal>
-      ${visuel(p.couverture, 'Image de couverture : ' + p.titre, p.titre, 'h-36 text-xl')}
-      <div class="p-5 flex flex-col grow"><span class="chip self-start mb-2">${esc(p.categorie)}</span><h3 class="text-lg font-bold mb-1">${esc(p.titre)}</h3>
+      ${visuel(p.couverture, 'Image de couverture : ' + p.titre, p.titre, 'h-36 text-xl visuel-logo')}
+      <div class="p-5 flex flex-col grow"><div class="flex flex-wrap items-center justify-between gap-2 mb-2"><span class="chip">${esc(p.categorie)}</span>${p.enCours ? `<span class="chip chip-violet">${icon('clock')}En cours</span>` : ''}</div><h3 class="text-lg font-bold mb-1">${esc(p.titre)}</h3>
         <p class="text-sm mb-3">${isEmpty(p.resume) ? T('résumé du projet') : esc(p.resume)}</p>
         <div class="flex flex-wrap gap-1.5 mb-4">${p.technologies.map(t => `<span class="chip chip-violet">${esc(t)}</span>`).join('')}</div>
         <button class="btn btn-ghost mt-auto self-start" data-projet="${p.id}" type="button">${icon('arrow-right')}Consulter le projet</button></div></article>`;
   }
   function projetModal(p) {
     history.replaceState(null, '', '#projets/' + p.id);
+    if (p.enCours) { /* projet pas encore réalisé : seulement la présentation du projet */
+      openModal(esc(p.titre), `<div class="flex flex-wrap gap-2 mb-5"><span class="chip">${esc(p.categorie)}</span><span class="chip chip-violet">${icon('clock')}En cours</span></div>` +
+        visuel(p.couverture, 'Logo GLPI', p.titre, 'h-40 rounded-2xl mb-6 visuel-logo') +
+        block('Domaine', val(p.domaine), 'layers') + block('Environnement technique', val(p.environnement), 'server') +
+        block('Présentation', val(p.resume), 'info') + block('Objectifs', val(p.objectifs), 'target') +
+        block('Compétences visées', val(p.competences), 'award') + block('Avancement', val(p.avancement), 'clock') +
+        block('Documentation', `<div class="flex flex-wrap gap-3">${docBtn(p.pdf, 'Télécharger la documentation')}</div>`, 'file-down'),
+        () => history.replaceState(null, '', '#projets'));
+      return;
+    }
     openModal(esc(p.titre), `<div class="flex flex-wrap gap-2 mb-5"><span class="chip">${esc(p.categorie)}</span>${p.technologies.map(t => `<span class="chip chip-violet">${esc(t)}</span>`).join('')}</div>` +
       visuel(p.couverture, 'Image de couverture : ' + p.titre, 'Image de couverture à ajouter', 'h-48 rounded-2xl mb-6') +
       block('Présentation', val(p.resume), 'info') + block('Contexte', val(p.contexte), 'building-2') + block('Objectif', val(p.objectif), 'target') +
@@ -805,11 +971,18 @@ window.DATA = {
   }
   function renderProjets() {
     let cat = 'Tous';
-    const chips = $('#filtres-projets'), grid = $('#projets-grid'), empty = $('#projets-vide');
+    const chips = $('#filtres-projets'), grid = $('#projets-sections');
     const cats = ['Tous', ...D.categoriesProjets];
+    const types = [['personnel', 'Projets personnels', 'user-round'], ['formation', 'Projets de formation', 'graduation-cap', 'assets/images/ecole-ingetis.jpg']];
+    const vide = (photo, msg) => photo
+      ? `<div class="card overflow-hidden grid md:grid-cols-5">${visuel(photo, 'Photo de mon école INGETIS', 'INGETIS', 'md:col-span-2 min-h-[12rem] text-2xl visuel-logo')}<div class="md:col-span-3 p-8 flex flex-col justify-center"><p class="text-xl font-bold mb-1">${msg}</p><p class="text-[color:var(--muted)]">Mes projets réalisés en formation à INGETIS apparaîtront ici.</p></div></div>`
+      : `<div class="card p-6 text-center"><p class="font-bold">${msg}</p></div>`;
     chips.innerHTML = cats.map(c => { const n = c === 'Tous' ? D.projets.length : D.projets.filter(p => p.categorie === c).length; return `<button class="filter" aria-pressed="${c === cat}" data-c="${esc(c)}">${esc(c)} <span class="opacity-70">(${n})</span></button>`; }).join('');
-    const draw = () => { const list = D.projets.filter(p => cat === 'Tous' || p.categorie === cat);
-      grid.innerHTML = list.map(projetCard).join(''); empty.hidden = list.length > 0; refresh(); };
+    const draw = () => {
+      grid.innerHTML = types.map(([t, titre, ic, photo]) => { const tous = D.projets.filter(p => p.type === t), list = tous.filter(p => cat === 'Tous' || p.categorie === cat);
+        return `<div class="mb-12"><h2 class="text-3xl font-extrabold mb-5 flex items-center gap-3"><span class="ico">${icon(ic)}</span>${titre}</h2>
+          ${list.length ? `<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">${list.map(projetCard).join('')}</div>` : vide(photo, tous.length ? "Aucun projet dans cette catégorie pour l'instant." : "Aucun projet pour l'instant.")}</div>`; }).join('');
+      refresh(); };
     chips.addEventListener('click', e => { const b = e.target.closest('.filter'); if (!b) return; cat = b.dataset.c; $$('.filter', chips).forEach(x => x.setAttribute('aria-pressed', x === b)); draw(); });
     grid.addEventListener('click', e => { const b = e.target.closest('[data-projet]'); if (b) projetModal(D.projets.find(p => p.id === b.dataset.projet)); });
     draw();
@@ -827,41 +1000,54 @@ window.DATA = {
       block('7. Cadre réglementaire applicable', `<h4 class="font-bold text-[color:var(--petrole)]">Obligations légales</h4>${val(v.obligations)}<h4 class="font-bold text-[color:var(--petrole)] mt-3">Recommandations (non contraignantes)</h4>${val(v.recommandations)}<p class="text-sm text-[color:var(--muted)]">Cadre de référence du thème : vérifie le texte exact et sa version sur legifrance.gouv.fr, cnil.fr et cyber.gouv.fr.</p>`, 'scale') +
       block('8. Mon analyse personnelle', val(v.analyse, 'ton analyse'), 'message-square-text'));
   }
-  function renderVeille() {
-    let cat = 'Toutes', vue = 'cartes';
-    const chips = $('#filtres-veille'), out = $('#veille-liste');
-    const cats = ['Toutes', ...D.categoriesVeille];
-    chips.innerHTML = cats.map(c => `<button class="filter" aria-pressed="${c === cat}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
-    const card = v => `<article class="card card-hover p-5 flex flex-col" data-reveal><div class="flex items-center justify-between gap-2 mb-2"><span class="chip">${esc(v.categorie)}</span><span class="text-sm text-[color:var(--muted)]">${isEmpty(v.date) ? T('date') : esc(fmtDate(v.date) || v.date)}</span></div>
-      <h3 class="font-bold text-lg mb-1">${isEmpty(v.titre) ? T('titre de l\'actualité') : esc(v.titre)}</h3><p class="text-sm mb-4">Source : ${isEmpty(v.source) ? T() : esc(v.source)}</p>
-      <button class="btn btn-ghost mt-auto self-start" data-v="${v.id}">${icon('scale')}Voir l'analyse</button></article>`;
-    const draw = () => {
-      const list = D.veille.filter(v => cat === 'Toutes' || v.categorie === cat);
-      if (vue === 'cartes') out.innerHTML = `<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">${list.map(card).join('')}</div>`;
-      else { const sorted = [...list].sort((a, b) => (b.date || '').localeCompare(a.date || '')); /* dates absentes en dernier */
-        const dated = sorted.filter(v => v.date), undated = sorted.filter(v => !v.date);
-        out.innerHTML = `<div class="timeline">${[...dated, ...undated].map(v => `<div class="t-item" data-reveal>${card(v)}</div>`).join('')}</div>`; }
-      refresh();
-    };
-    chips.addEventListener('click', e => { const b = e.target.closest('.filter'); if (!b) return; cat = b.dataset.c; $$('.filter', chips).forEach(x => x.setAttribute('aria-pressed', x === b)); draw(); });
-    $$('[data-vue]').forEach(b => b.addEventListener('click', () => { vue = b.dataset.vue; $$('[data-vue]').forEach(x => x.setAttribute('aria-pressed', x === b)); draw(); }));
-    out.addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) veilleModal(D.veille.find(v => v.id === b.dataset.v)); });
-    draw();
+     function renderVeille() {
+    const srcBtn = s => `<a class="btn btn-ghost !px-4 text-sm" href="${esc(s.url)}" target="_blank" rel="noopener">${icon('external-link')}${esc(s.nom)}</a>`;
+    $('#veille-themes-liste').innerHTML = D.veilleThemes.map((t, n) => `
+      <div class="mb-14">
+        <div data-reveal><span class="chip chip-violet mb-3">Thématique ${n + 1}</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold mb-2">${esc(t.titre)}</h2>
+          <p class="text-lg max-w-3xl text-[color:var(--muted)]">${esc(t.intro)}</p></div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">${t.articles.map(a => `
+          <article class="card card-hover overflow-hidden flex flex-col" data-reveal>
+            ${visuel(a.image || '', 'Illustration : ' + a.titre, a.sujet, 'h-44 text-xl visuel-logo')}
+            <div class="p-5 flex flex-col flex-1">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3"><span class="chip">${esc(a.sujet)}</span><span class="chip chip-violet">${esc(a.date)}</span></div>
+              <h3 class="text-lg font-bold mb-3">${esc(a.titre)}</h3>
+              <p class="mb-5 leading-relaxed text-[0.95rem]">${isEmpty(a.texte) ? T('explication') : esc(a.texte)}</p>
+              <div class="mt-auto"><p class="text-sm font-bold mb-2">${(a.sources || []).length > 1 ? 'Sources' : 'Source'} :</p>
+                <div class="flex flex-wrap gap-2">${(a.sources || []).length ? a.sources.map(srcBtn).join('') : T('lien source')}</div></div>
+            </div>
+          </article>`).join('')}</div>
+      </div>`).join('');
+    $('#veille-outils-liste').innerHTML = D.veilleOutils.map(o => `
+            <article class="card card-hover p-6 flex flex-col" data-reveal ${o.couleur ? `style="--logo-bg:${esc(o.couleur)};--logo-txt:#fff"` : ''}>
+                ${visuel(o.logo || '', 'Logo ' + o.nom, o.sigle || o.nom.charAt(0), 'logo-outil w-16 h-16 rounded-2xl text-xl visuel-logo mb-3')}
+        <h3 class="text-lg font-bold mb-2">${esc(o.nom)}</h3>
+        <p class="text-sm mb-4">${esc(o.texte)}</p>
+        <a class="btn btn-ghost !px-4 text-sm self-start mt-auto" href="${esc(o.url)}" target="_blank" rel="noopener">${icon('external-link')}Visiter le site</a>
+      </article>`).join('');
   }
+  
 
   /* ----- Certifications ----- */
-  function renderCertifs() {
-    const ob = $('#certifs-obtenues');
-    ob.innerHTML = D.certificationsObtenues.length ? D.certificationsObtenues.map(c => `
-      <article class="card card-hover overflow-hidden flex flex-col" data-reveal>${visuel(c.image, 'Logo : ' + c.nom, c.nom, 'h-32 text-xl')}
-        <div class="p-5 flex flex-col grow"><h3 class="font-bold text-lg">${esc(c.nom)}</h3><p class="text-sm font-bold text-[color:var(--violet)] mb-2">${esc(c.organisme)}${c.date ? ' · ' + esc(c.date) : ''}</p>
-          <p class="text-sm mb-3">${esc(c.description)}</p><div class="flex flex-wrap gap-1.5 mb-4">${(c.competences || []).map(x => `<span class="chip">${esc(x)}</span>`).join('')}</div>
-          <div class="mt-auto flex flex-wrap gap-3">${c.pdf ? `<a class="btn btn-primary" href="${esc(c.pdf)}" target="_blank" rel="noopener">${icon('file-check')}Certificat</a>` : ''}${c.lien ? `<a class="btn btn-ghost" href="${esc(c.lien)}" target="_blank" rel="noopener">${icon('external-link')}Vérifier</a>` : ''}</div></div></article>`).join('')
-      : `<div class="card p-8 text-center md:col-span-2 lg:col-span-3"><p class="font-bold text-lg mb-1">Aucune certification obtenue renseignée pour l'instant</p><p>Ajoute chaque certification réellement obtenue dans <code>js/data.js</code>, rubrique <code>certificationsObtenues</code> ${T('à compléter')}</p></div>`;
-    $('#certifs-prep').innerHTML = D.certificationsEnPreparation.map(c => `
-      <article class="card p-5" data-reveal><div class="flex items-center justify-between gap-2 mb-2"><span class="ico">${icon('award')}</span>${statut('confirm')}</div>
-        <h3 class="font-bold text-lg">${esc(c.nom)}</h3><p class="text-sm font-bold text-[color:var(--violet)] mb-1">${isEmpty(c.organisme) ? T('organisme') : esc(c.organisme)}</p>
-        <p class="text-sm">${isEmpty(c.description) ? T() : esc(c.description)}</p></article>`).join('');
+   function renderCertifs() {
+    const certCard = (c, obtenue) => `
+      <article class="card card-hover overflow-hidden grid sm:grid-cols-5" data-reveal>
+        ${visuel(c.image || '', 'Image : ' + c.nom, c.nom, 'sm:col-span-2 min-h-[16rem] text-xl visuel-logo')}
+        <div class="sm:col-span-3 p-6 sm:p-8 flex flex-col">
+          <div class="flex items-center justify-between gap-2 mb-3"><span class="ico">${icon(obtenue ? 'award' : 'graduation-cap')}</span><span class="chip ${obtenue ? 'st-realise' : 'chip-violet'}">${obtenue ? 'Obtenue' : 'En cours'}</span></div>
+          <h3 class="text-xl font-bold">${esc(c.nom)}</h3>
+          <p class="text-sm font-bold text-[color:var(--violet)] mb-2">${esc(c.organisme)}${c.date ? ' · ' + esc(c.date) : ''}</p>
+          <p class="italic mb-5 text-[color:var(--muted)]">${isEmpty(c.description) ? T() : esc(c.description)}</p>
+          <div class="mt-auto flex flex-wrap gap-3">
+            ${(c.pdfs || []).map(p => `<a class="btn btn-primary" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.label)}${icon('arrow-right')}</a>`).join('')}
+            ${c.lien ? `<a class="btn btn-ghost" href="${esc(c.lien)}" target="_blank" rel="noopener">Vérifier${icon('external-link')}</a>` : ''}
+          </div>
+        </div>
+      </article>`;
+    $('#certifs-obtenues').innerHTML = D.certificationsObtenues.length ? D.certificationsObtenues.map(c => certCard(c, true)).join('')
+      : `<div class="card p-8 text-center lg:col-span-2"><p class="font-bold text-lg">Aucune certification obtenue pour l'instant.</p></div>`;
+    $('#certifs-prep').innerHTML = D.certificationsEnPreparation.map(c => certCard(c, false)).join('');
   }
 
   /* ----- Contact ----- */
