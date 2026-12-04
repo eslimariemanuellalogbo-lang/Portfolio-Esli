@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Esli Marie-Manuella Logbo · Portfolio BTS SIO SISR</title>
+<title>Esli LOGBO · Portfolio BTS SIO SISR</title>
 <meta name="description" content="Portfolio d'Esli LOGBO, étudiante en BTS SIO option SISR à INGETIS Paris : parcours, stages, épreuves E5 et E6, projets, veille technologique et certifications.">
 <meta name="author" content="Esli LOGBO">
 <meta name="google-site-verification" content="wRL5ZX2dmq1xxOFkTD2wNNQM3kxuLWmNtElCOrvsL6w" />
@@ -1082,7 +1082,7 @@ window.DATA = {
   function showView(name) {
     views.forEach(v => { v.hidden = v.dataset.view !== name; });
     $$('[data-route]').forEach(a => { if (a.dataset.route === name) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-    document.title = TITLES[name] + ' · Esli · Portfolio BTS SIO SISR';
+    document.title = 'Esli LOGBO · Portfolio BTS SIO SISR';
     if (mm) { mm.hidden = true; burger.setAttribute('aria-expanded', 'false'); }
     refresh(); onScroll();
   }
